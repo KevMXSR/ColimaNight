@@ -1,9 +1,9 @@
 # 🎛️ Registro Maestro de Control & Sincronización Multi-Chat
 
-> **Última Actualización del Barrido:** 2026-11-20 13:39:38.908058
-> **Rama Git Activa:** `main` | **Último Commit:** `9b313b7 feat: official social media audit, remove fake handles, and add El Secreto Karaoke Bar (#30)`
+> **Última Actualización del Barrido:** 2026-11-20 13:42:21.972053
+> **Rama Git Activa:** `main` | **Último Commit:** `7541a73 feat(orchestration): establish master control hub, unified multi-chat sweep and consolidate check-in system`
 > **Versión de App:** `1.0.0+1` | **Dependencias:** 16 paquetes
-> **Estado de Pruebas:** ✅ 00:03 +119: All tests passed!
+> **Estado de Pruebas:** ✅ Omitido en modo rápido (usa --deep para ejecutar)
 
 ---
 
@@ -39,19 +39,4 @@
 
 ## 3. 🌿 Estado del Árbol de Trabajo (Git Working Tree)
 
-⚠️ **13 archivos con cambios sin confirmar o sin seguimiento:**
-```
-M ARCHITECTURE.md
-M lib/core/constants/colima_geo_constants.dart
-M lib/core/widgets/neon_badge.dart
-M lib/features/venues/domain/models/venue_model.dart
-M lib/features/venues/presentation/providers/venue_providers.dart
-M lib/features/venues/presentation/widgets/venue_detail_bottom_sheet.dart
-M test/geolocation_geofence_test.dart
-?? .colimanight/
-?? docs/MASTER_CONTROL_REGISTER.md
-?? lib/features/checkin/
-?? test/check_in_system_test.dart
-?? tool/master_control_protocol.md
-?? tool/master_sweep.dart
-```
+✅ **Árbol de trabajo completamente limpio.** Todos los cambios están confirmados.
