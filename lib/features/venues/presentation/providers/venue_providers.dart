@@ -1338,6 +1338,19 @@ class VenuesNotifier extends StateNotifier<List<VenueModel>> {
     }).toList();
   }
 
+  /// Incrementa temporalmente la presencia comunitaria tras un check-in verificado de 40m
+  void incrementLivePresence(String venueId) {
+    state = state.map((v) {
+      if (v.id == venueId) {
+        final currentPresence = v.livePresence;
+        return v.copyWith(
+          livePresenceCount: currentPresence + 1,
+        );
+      }
+      return v;
+    }).toList();
+  }
+
   String submitIncidentReport({
     required String venueId,
     required String incidentType,

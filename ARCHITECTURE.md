@@ -107,9 +107,17 @@ Plataforma móvil nocturna de descubrimiento en tiempo real para jóvenes de 18-
   - Instagram Authorization OAuth (`api.instagram.com/oauth/authorize`).
   Aprovecha las sesiones activas en el dispositivo sin requerir tecleo de credenciales en la app.
 
-### 3.2 Telemetría de Presencia en Vivo (Perímetro 80 metros)
-- **Monitoreo en Tiempo Real:** Detección comunitaria de presencia activa en el perímetro de 80m de cada establecimiento.
-- **Insignias Dinámicas:** Contadores visuales `👥 X en vivo` y `👥 X en vivo (80m)` en `HotRightNowCard`, `VenueCard` y `VenueDetailBottomSheet`.
+### 3.2 Telemetría de Presencia Inteligente & Geocerca Estricta (40 Metros)
+- **Geocerca de Proximidad 40m (`ColimaGeoConstants.proofOfProximityRadiusMeters = 40.0`):** Máxima fidelidad y precisión para certificar que el usuario está físicamente presente dentro del local antes de habilitar el check-in o incrementar la presencia verificada.
+- **Sistema Smart Vibe en `NeonBadge`:** Eliminación total de cifras bajas y desmotivantes (`0 en vivo`, `1 en vivo`, `2 en vivo`).
+  - `count <= 0`: Muestra insignia ambiental `"MÚSICA & BARRA"` con violeta neón.
+  - `count < 5`: Muestra `"PRIMEROS ASISTENTES"` con cian neón.
+  - `count < 20`: Muestra `"TOMANDO RITMO"` con resplandor ámbar/fuego.
+  - `count >= 20`: Muestra presencia comunitaria verificada `"$count+ EN VIVO (40M)"`.
+- **Sistema de Check-In Activo (`lib/features/checkin/`):**
+  - Registro de cercanía en primer plano con TTL estricto de 2 horas.
+  - Medallas digitales gamificadas (Pionero de la Noche, Clubber Verificado, VIP Explorer).
+  - Cero permisos abusivos de segundo plano (`ACCESS_BACKGROUND_LOCATION`), preservando la aprobación inmediata en Google Play.
 
 ### 3.3 Apoyo Comunitario al Estilo Patreon (`lib/features/monetization/`)
 - **Transparencia Total:** Justificación clara sobre el financiamiento de servidores en tiempo real, cartografía y monitoreo de seguridad.
@@ -152,6 +160,13 @@ lib/
 │   │   └── presentation/
 │   │       ├── providers/auth_provider.dart  # StateNotifier de sesión social y estatus supporter
 │   │       └── widgets/auth_modal.dart       # Modal Glassmorphism de acceso y perfil
+│   ├── checkin/
+│   │   ├── domain/models/check_in_record.dart # Modelo de check-in con TTL de 2 horas y JSON serializable
+│   │   └── presentation/
+│   │       ├── providers/check_in_provider.dart # Riverpod StateNotifier con geocerca 40m y medallas
+│   │       └── widgets/
+│   │           ├── venue_check_in_button.dart   # Botón Cyber-Night "¡Ya llegué! (Check-in 40m)"
+│   │           └── check_in_celebration_dialog.dart # Modal Glassmorphism con entrega de medalla
 │   ├── monetization/
 │   │   └── presentation/widgets/
 │   │       ├── patreon_support_modal.dart    # Modal de apoyo comunitario Patreon ($25, $50, $100 MXN)
@@ -164,7 +179,7 @@ lib/
 │           │   ├── filter_chips_bar.dart
 │           │   ├── hot_right_now_card.dart   # Tarjeta Hero con aforo + telemetría en vivo
 │           │   ├── venue_card.dart           # Tarjeta con insignia 👥 X en vivo
-│           │   ├── venue_detail_bottom_sheet.dart # Detalle con telemetría en radio de 80m
+│           │   ├── venue_detail_bottom_sheet.dart # Detalle con telemetría en radio de 40m
 │           │   └── faded_red_report_button.dart
 │           └── views/
 │               ├── discovery_feed_view.dart  # Feed con perfil, apoyo Patreon y ads intercalados
@@ -172,3 +187,11 @@ lib/
 │
 └── main.dart                       # Entrypoint con ProviderScope y orientación fija
 ```
+
+---
+
+## 5. 🎛️ Orquestación y Centro de Control Maestro Multi-Chat
+Para coordinar el desarrollo entre múltiples chats simultáneos en Antigravity:
+- **Motor de Barrido Automatizado (`tool/master_sweep.dart`):** Escanea los cerebros de Antigravity (`~/.gemini/antigravity/brain`), estado de Git, dependencias y ejecuta la suite de pruebas.
+- **Registro Maestro Persistente (`docs/MASTER_CONTROL_REGISTER.md`):** Bitácora versionada en el repositorio que sincroniza el estado de cada chat, módulo y pruebas.
+- **Protocolo de Comandos Rápidos (`tool/master_control_protocol.md`):** Permite disparar la unificación con comandos como `"actualizar todo"`, soportando modalidad rápida o profunda (`--deep`).

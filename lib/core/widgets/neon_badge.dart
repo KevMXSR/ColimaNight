@@ -38,11 +38,38 @@ class NeonBadge extends StatelessWidget {
   }
 
   factory NeonBadge.livePresence(int count, {bool showRadius = false}) {
+    if (count <= 0) {
+      return const NeonBadge(
+        label: 'Música & Barra',
+        type: BadgeType.livePresence,
+        icon: Icons.nightlife_rounded,
+        customColor: AppColors.neonViolet,
+      );
+    }
+
+    final String labelText;
+    final Color badgeColor;
+    final IconData iconData;
+
+    if (count < 5) {
+      labelText = 'Primeros asistentes';
+      badgeColor = AppColors.neonCyan;
+      iconData = Icons.people_outline_rounded;
+    } else if (count < 20) {
+      labelText = 'Tomando ritmo';
+      badgeColor = AppColors.neonAmber;
+      iconData = Icons.local_fire_department_rounded;
+    } else {
+      labelText = showRadius ? '$count+ en vivo (40m)' : '$count+ en vivo';
+      badgeColor = AppColors.neonRedAlert;
+      iconData = Icons.sensors_rounded;
+    }
+
     return NeonBadge(
-      label: showRadius ? '$count en vivo (80m)' : '$count en vivo',
+      label: labelText,
       type: BadgeType.livePresence,
-      icon: Icons.sensors_rounded,
-      customColor: AppColors.neonCyan,
+      icon: iconData,
+      customColor: badgeColor,
     );
   }
 

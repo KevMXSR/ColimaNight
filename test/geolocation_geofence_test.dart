@@ -5,20 +5,20 @@ import 'package:colima_night/features/map/domain/models/venue_location.dart';
 import 'package:colima_night/features/geolocation/services/colima_location_service.dart';
 
 void main() {
-  group('Phase 1 - 80m Geofence & Geolocation Audit Tests', () {
-    test('proofOfProximityRadiusMeters is configured to exactly 80.0 meters', () {
-      expect(ColimaGeoConstants.proofOfProximityRadiusMeters, equals(80.0));
+  group('Phase 1 - 40m Geofence & Geolocation Audit Tests', () {
+    test('proofOfProximityRadiusMeters is configured to exactly 40.0 meters', () {
+      expect(ColimaGeoConstants.proofOfProximityRadiusMeters, equals(40.0));
     });
 
-    test('All verified venues default to the 80m geofence radius', () {
+    test('All verified venues default to the 40m geofence radius', () {
       final venues = VenueLocation.verifiedColimaVenues;
       expect(venues, isNotEmpty);
 
       for (final venue in venues) {
         expect(
           venue.geofenceRadiusMeters,
-          equals(80.0),
-          reason: 'Venue ${venue.name} must have an 80m geofence radius',
+          equals(40.0),
+          reason: 'Venue ${venue.name} must have an 40m geofence radius',
         );
       }
     });
@@ -43,11 +43,11 @@ void main() {
       expect(distance, lessThan(50.0));
     });
 
-    test('Proximity service evaluates isWithinGeofence correctly against 80m limit', () {
+    test('Proximity service evaluates isWithinGeofence correctly against 40m limit', () {
       final service = ColimaLocationService();
       final venue = VenueLocation.verifiedColimaVenues.first; // Cervecería de la Costa - Tercer Anillo
 
-      // 1. Usuario a ~20 metros del antro -> isWithinGeofence debe ser true
+      // 1. Usuario a ~16 metros del antro -> isWithinGeofence debe ser true
       // Un desplazamiento de ~0.00015 grados en latitud corresponde a ~16 metros
       final estimateNear = service.calculateProximity(
         userLat: venue.coordinates.latitude + 0.00015,
@@ -55,10 +55,10 @@ void main() {
         venue: venue,
       );
 
-      expect(estimateNear.distanceMeters, lessThan(80.0));
+      expect(estimateNear.distanceMeters, lessThan(40.0));
       expect(estimateNear.isWithinGeofence, isTrue);
 
-      // 2. Usuario a ~150 metros del antro -> isWithinGeofence debe ser false (excede los 80m)
+      // 2. Usuario a ~133 metros del antro -> isWithinGeofence debe ser false (excede los 40m)
       // Un desplazamiento de ~0.0012 grados en latitud corresponde a ~133 metros
       final estimateFar = service.calculateProximity(
         userLat: venue.coordinates.latitude + 0.0012,
@@ -66,15 +66,15 @@ void main() {
         venue: venue,
       );
 
-      expect(estimateFar.distanceMeters, greaterThan(80.0));
+      expect(estimateFar.distanceMeters, greaterThan(40.0));
       expect(estimateFar.isWithinGeofence, isFalse);
     });
 
-    test('Proof of Proximity token rejects user outside 80m geofence', () {
+    test('Proof of Proximity token rejects user outside 40m geofence', () {
       final service = ColimaLocationService();
       final venue = VenueLocation.verifiedColimaVenues.first;
 
-      // Posición fuera del radio de 80m (~150m de distancia)
+      // Posición fuera del radio de 40m (~150m de distancia)
       final farPosition = Position(
         latitude: venue.coordinates.latitude + 0.0013,
         longitude: venue.coordinates.longitude,
@@ -96,14 +96,14 @@ void main() {
       );
 
       expect(token.isValid, isFalse);
-      expect(token.rejectionReason, contains('80 m'));
+      expect(token.rejectionReason, contains('40 m'));
     });
 
-    test('Proof of Proximity token approves user within 80m geofence with high accuracy', () {
+    test('Proof of Proximity token approves user within 40m geofence with high accuracy', () {
       final service = ColimaLocationService();
       final venue = VenueLocation.verifiedColimaVenues.first;
 
-      // Posición dentro del radio de 80m (~25m de distancia)
+      // Posición dentro del radio de 40m (~22m de distancia)
       final nearPosition = Position(
         latitude: venue.coordinates.latitude + 0.0002,
         longitude: venue.coordinates.longitude,
@@ -126,7 +126,7 @@ void main() {
 
       expect(token.isValid, isTrue);
       expect(token.verificationHash, isNotNull);
-      expect(token.verifiedDistanceMeters, lessThan(80.0));
+      expect(token.verifiedDistanceMeters, lessThan(40.0));
     });
 
     test('Proof of Proximity rejects mock/spoofed GPS location regardless of distance', () {

@@ -221,7 +221,7 @@ class VenueModel {
   final String? lastReportNote;
   final bool isPermanentlyClosed;
   final String? closedJokeNote;
-  final int? livePresenceCount; // Telemetría de presencia activa en radio de 80m
+  final int? livePresenceCount; // Telemetría de presencia activa en radio de 40m
 
   // Nuevas propiedades: Cover, Horario y Reservaciones
   final bool hasCover;
@@ -282,7 +282,7 @@ class VenueModel {
     this.upcomingEvents = const [],
   });
 
-  /// Telemetría de personas en vivo en radio de 80m basada estrictamente en registro físico y geolocalización real
+  /// Telemetría de personas en vivo en radio de 40m basada estrictamente en registro físico y geolocalización real
   int get livePresence {
     if (isPermanentlyClosed || !isOpenNow) return 0;
     if (livePresenceCount != null) return livePresenceCount!;

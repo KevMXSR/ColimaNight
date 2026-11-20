@@ -50,3 +50,6 @@ app.*.map.json
 
 # Local tools
 tool/*.exe
+
+# Master Control local report cache
+.colimanight/

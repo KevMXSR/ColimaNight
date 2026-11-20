@@ -9,6 +9,7 @@ import '../../../../core/widgets/neon_badge.dart';
 import '../../domain/models/venue_model.dart';
 import 'faded_red_report_button.dart';
 import '../../../transport/presentation/widgets/neon_ride_button.dart';
+import '../../../checkin/presentation/widgets/venue_check_in_button.dart';
 
 class VenueDetailBottomSheet extends ConsumerWidget {
   final VenueModel venue;
@@ -830,9 +831,17 @@ class VenueDetailBottomSheet extends ConsumerWidget {
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
-                            '${venue.livePresence} personas en radio de 80m',
+                            venue.livePresence >= 20
+                                ? '${venue.livePresence}+ personas en radio de 40m'
+                                : (venue.livePresence >= 5
+                                    ? 'Ambiente animado (en ascenso)'
+                                    : (venue.livePresence > 0
+                                        ? 'Primeros asistentes en radio de 40m'
+                                        : 'Ambiente en formación')),
                             style: AppTypography.bodyMedium.copyWith(
-                              color: AppColors.neonCyan,
+                              color: venue.livePresence >= 20
+                                  ? AppColors.neonRedAlert
+                                  : (venue.livePresence >= 5 ? AppColors.neonAmber : AppColors.neonCyan),
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -875,6 +884,12 @@ class VenueDetailBottomSheet extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 16),
+
+              // Botón de Check-in Activo con Validación de 40m y Recompensa Digital
+              VenueCheckInButton(
+                venue: venue,
+                margin: const EdgeInsets.only(top: 8, bottom: 4),
+              ),
 
               // Botón con tono rojo desvanecido al final para reportes anónimos
               FadedRedReportButton(
