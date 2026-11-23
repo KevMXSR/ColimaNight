@@ -208,7 +208,8 @@ void main() {
       expect(torna.hasTableReservation, isTrue);
       expect(torna.hasLiveMusic, isTrue);
       expect(torna.liveMusicAct, contains('Vinilo'));
-      expect(torna.ambientPhotos.length, equals(4));
+      expect(torna.ambientPhotos.length, equals(5));
+      expect(torna.ambientPhotos, contains('assets/images/venues/torna_5.jpg'));
     });
 
     test('El Secreto Karaoke Bar profile & official links verification (#30)', () {
@@ -226,7 +227,8 @@ void main() {
       expect(secreto.facebookUrl, equals('https://www.facebook.com/profile.php?id=61591782338465'));
       expect(secreto.hasLiveMusic, isTrue);
       expect(secreto.liveMusicAct, contains('Karaoke'));
-      expect(secreto.ambientPhotos.length, equals(4));
+      expect(secreto.coverImageUrl, equals('assets/images/venues/el_secreto_karaoke.webp'));
+      expect(secreto.ambientPhotos.length, equals(3));
     });
   });
 

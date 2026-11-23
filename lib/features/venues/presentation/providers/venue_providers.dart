@@ -1168,6 +1168,7 @@ final List<VenueModel> _initialVenues = [
       'assets/images/venues/torna_2.jpg',
       'assets/images/venues/torna_3.jpg',
       'assets/images/venues/torna_4.jpg',
+      'assets/images/venues/torna_5.jpg',
     ],
     rating: 4.8,
     reviewsCount: 320,
@@ -1206,12 +1207,11 @@ final List<VenueModel> _initialVenues = [
     zone: 'Av. Benito Juárez #1000, Local 7, Col. General Manuel Álvarez, 28984 Ciudad de Villa de Álvarez, Col.',
     description:
         'Bar de karaoke en Villa de Álvarez sobre Av. Benito Juárez. Escenario para cantar, coctelería, cubetazos, botanas y ambiente festivo para cantar en grupo.',
-    coverImageUrl: 'assets/images/venues/el_secreto_karaoke.jpg',
+    coverImageUrl: 'assets/images/venues/el_secreto_karaoke.webp',
     galleryUrls: [
-      'assets/images/venues/el_secreto_karaoke.jpg',
+      'assets/images/venues/el_secreto_karaoke.webp',
       'assets/images/venues/el_secreto_karaoke_2.jpg',
       'assets/images/venues/el_secreto_karaoke_3.jpg',
-      'assets/images/venues/el_secreto_karaoke_4.jpg',
     ],
     rating: 4.7,
     reviewsCount: 185,

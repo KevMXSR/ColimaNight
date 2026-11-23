@@ -36,16 +36,17 @@ void main() {
     });
 
     test('getUpcomingWeekday does NOT auto-rollover into future weeks by default', () {
-      final now = DateTime.now();
-      final yesterdayWeekday = now.weekday == 1 ? 7 : now.weekday - 1;
+      final wednesday = DateTime(2026, 11, 18, 12, 0); // Miércoles (weekday 3)
+      const tuesday = 2; // Martes (ayer respecto a miércoles)
       final target = EventDateHelper.getUpcomingWeekday(
-        yesterdayWeekday,
+        tuesday,
+        referenceDate: wednesday,
         hour: 20,
         minute: 0,
         allowAutoRollover: false,
       );
 
-      expect(target.isBefore(now), isTrue,
+      expect(target.isBefore(wednesday), isTrue,
           reason: 'Sin auto-rollover, una fecha pasada debe mantenerse en el pasado para permitir su expiración.');
     });
   });

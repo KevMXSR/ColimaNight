@@ -76,6 +76,18 @@ void main() {
       final foroDmt = venues.firstWhere((v) => v.id == 'foro_dmt');
       expect(foroDmt.ambientPhotos, contains('assets/images/venues/foro_dmt.jpg'));
       expect(foroDmt.ambientPhotos, contains('assets/images/venues/foro_dmt_2.jpg'));
+
+      // Verificación de fotos reales de TORNA (5) y El Secreto Karaoke Bar (3)
+      final torna = venues.firstWhere((v) => v.id == 'torna');
+      expect(torna.ambientPhotos.length, equals(5));
+      expect(torna.ambientPhotos, contains('assets/images/venues/torna_5.jpg'));
+
+      final secreto = venues.firstWhere((v) => v.id == 'el_secreto_karaoke');
+      expect(secreto.ambientPhotos.length, equals(3));
+      expect(secreto.coverImageUrl, equals('assets/images/venues/el_secreto_karaoke.webp'));
+      expect(secreto.ambientPhotos, contains('assets/images/venues/el_secreto_karaoke.webp'));
+      expect(secreto.ambientPhotos.any((p) => p.endsWith('.jpg') && p.contains('el_secreto_karaoke_4')), isFalse,
+          reason: 'No debe existir imagen de relleno el_secreto_karaoke_4.jpg');
     });
 
     test('Verified addresses match reference folder names', () {
