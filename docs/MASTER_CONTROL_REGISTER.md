@@ -1,9 +1,9 @@
 # 🎛️ Registro Maestro de Control & Sincronización Multi-Chat
 
-> **Última Actualización del Barrido:** 2026-11-20 13:42:21.972053
-> **Rama Git Activa:** `main` | **Último Commit:** `7541a73 feat(orchestration): establish master control hub, unified multi-chat sweep and consolidate check-in system`
+> **Última Actualización del Barrido:** 2026-11-27 12:16:09.835666
+> **Rama Git Activa:** `main` | **Último Commit:** `d48d379 feat: reframe cinematic manifesto to 3 privacy-first scenes and update expansion roadmap modal`
 > **Versión de App:** `1.0.0+1` | **Dependencias:** 16 paquetes
-> **Estado de Pruebas:** ✅ Omitido en modo rápido (usa --deep para ejecutar)
+> **Estado de Pruebas:** ✅ 00:14 +119: All tests passed!
 
 ---
 
@@ -24,9 +24,9 @@
 
 | ID de Conversación | Última Modificación | Estado | Objetivo / Tarea Principal | Artefactos |
 | :--- | :--- | :--- | :--- | :--- |
-| `d260451b...` | 2026-11-20 13:33 | **En Implementación / Plan Activo** | Comments on artifact URI: file:///c%3A/Users/fdpic/.gemini/antigravity/brain/d260451b-3318-4718-ae05-4f810fb9449e/pla... | plan_control_maestro_unificacion.md |
+| `9f7e7364...` | 2026-11-26 16:47 | **Completado** | Comments on artifact URI: file:///c%3A/Users/fdpic/.gemini/antigravity/brain/9f7e7364-b0b7-4f3d-b35f-c1a6df7fc346/pla... | plan_ambient_photos_torna_and_el_secreto.md, plan_auth_account_selection_and_events_calendar.md, plan_autolink_auth_schedules_chapultepec.md, plan_cinematic_manifesto_intro.md, plan_cinematic_manifesto_manual_and_community.md, plan_expansion_tecoman_manzanillo.md, plan_fix_ambient_photos.md, plan_fix_schedules_flyers_video_events_presales.md, plan_frictionless_auth_and_monetization.md, plan_google_maps_base_schedules_and_event_overrides.md, plan_inclusion_torna_venue.md, plan_monetization_models_admob_and_transport.md, plan_official_social_links_and_secreto_karaoke.md, plan_realtime_events_accuracy_ux.md, plan_real_auth_and_firestore_cost_optimization.md, plan_reframe_manifesto_privacy_statutes.md, plan_remove_bbva_from_support_modal.md, plan_rename_ambient_section.md, plan_restore_real_photos_and_replace_flyers.md, plan_social_stories_and_flyers_ingestion.md, plan_ui_cleanup_live_music_images_contact.md, plan_ux_events_venues_redesign.md; walkthrough.md |
+| `d260451b...` | 2026-11-20 13:42 | **Completado** | actualizar todo The current local time is: 2026-11-27T12:15:35-06:00. | plan_control_maestro_unificacion.md; walkthrough.md |
 | `c2b6045c...` | 2026-11-19 16:32 | **Completado** | Comments on artifact URI: file:///c%3A/Users/fdpic/.gemini/antigravity/brain/c2b6045c-4589-4b71-b999-30337f6c4a54/pla... | plan_correccion_rumbo_app.md; walkthrough.md |
-| `9f7e7364...` | 2026-11-19 14:22 | **Completado** | Comments on artifact URI: file:///c%3A/Users/fdpic/.gemini/antigravity/brain/9f7e7364-b0b7-4f3d-b35f-c1a6df7fc346/pla... | plan_auth_account_selection_and_events_calendar.md, plan_autolink_auth_schedules_chapultepec.md, plan_cinematic_manifesto_intro.md, plan_cinematic_manifesto_manual_and_community.md, plan_expansion_tecoman_manzanillo.md, plan_fix_ambient_photos.md, plan_fix_schedules_flyers_video_events_presales.md, plan_frictionless_auth_and_monetization.md, plan_google_maps_base_schedules_and_event_overrides.md, plan_inclusion_torna_venue.md, plan_monetization_models_admob_and_transport.md, plan_official_social_links_and_secreto_karaoke.md, plan_realtime_events_accuracy_ux.md, plan_real_auth_and_firestore_cost_optimization.md, plan_remove_bbva_from_support_modal.md, plan_rename_ambient_section.md, plan_restore_real_photos_and_replace_flyers.md, plan_social_stories_and_flyers_ingestion.md, plan_ui_cleanup_live_music_images_contact.md, plan_ux_events_venues_redesign.md; walkthrough.md |
 | `b1d7ddd7...` | 2026-11-19 14:21 | **Consulta / Exploración** | Sin solicitud inicial registrada | - |
 | `30252097...` | 2026-11-18 15:27 | **Completado** | Comments on artifact URI: file:///c%3A/Users/fdpic/.gemini/antigravity/brain/30252097-57e4-44fd-84eb-9136b50c2893/res... | walkthrough.md |
 | `47cdec19...` | 2026-11-18 14:32 | **Completado** | El taurino si cuenta con perfil en instagram >, al igual que los toros barra taurina > The current local time is: 202... | plan_curacion_carga_eventos.md, plan_mejoras_studio_curaduria.md, plan_resolucion_datos_eventos.md; walkthrough.md |
