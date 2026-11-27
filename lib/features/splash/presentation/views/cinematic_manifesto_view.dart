@@ -52,57 +52,30 @@ class _CinematicManifestoViewState extends ConsumerState<CinematicManifestoView>
   static const List<_ManifestoScene> _scenes = [
     _ManifestoScene(
       badge: 'CARTA DEL CREADOR',
-      title: 'El Origen & La Dedicatoria',
+      title: 'El Origen & La Ilusión',
       narrativeText:
-          'Colima Night nació en el silencio de una madrugada.\n\nDe mí, y desde mi soledad, hacia la gente verdaderamente excepcional de Colima que merece noches memorables.',
-      footerNote: 'Dedicatoria personal • Colima & Villa de Álvarez',
+          'Colima Night nació en el silencio de una madrugada con un sueño ambicioso: crear una brújula que indicara en dónde estaba la fiesta, qué bares estaban llenos, si había música, ambiente o incidentes.\n\nDe mí, y desde mi soledad, quise construir una herramienta para que la gente verdaderamente excepcional de Colima nunca volviera a perder una noche.',
+      footerNote: 'Dedicatoria personal de Kevin Sandoval • Colima & Villa de Álvarez',
       icon: Icons.nightlife_rounded,
       accentColor: AppColors.neonViolet,
     ),
     _ManifestoScene(
-      badge: 'LA REALIDAD DE LA NOCHE',
+      badge: 'LA NOCHE REAL',
       title: 'Evitando Noches Perdidas',
       narrativeText:
-          'Todos hemos vivido esa noche donde la promesa de una fiesta épica —en un salón, un bar, un lugar especial— termina en decepción: lugares vacíos, mala atención y un ambiente diferente al que aspiraste.',
-      footerNote: 'Frente a la publicidad inflada y expectativas vacías',
+          'Todos hemos vivido esa noche donde la promesa de una salida no sabes donde puede acabar —un flyer inflado en redes, un lugar de moda— termina en decepción: lugares vacíos, mala atención o cobros sorpresa.\n\nColima Night es tu filtro honesto: una guía independiente que no infla lugares por dinero ni te vende expectativas falsas. Para que decidas con certeza antes de salir.',
+      footerNote: 'Información curada con independencia para cuidar tu tiempo y dinero',
       icon: Icons.explore_off_rounded,
       accentColor: AppColors.neonAmber,
     ),
     _ManifestoScene(
-      badge: 'EL RADAR HONESTO',
-      title: 'Transparencia en Tiempo Real',
-      narrativeText:
-          'Esta plataforma existe para cuidar tu noche.\n\nNo es un directorio inflado ni trata de vender aforos falsos: Es el pulso real de la ciudad para saber exactamente cómo está el ambiente antes de que gastes tu tiempo y dinero.',
-      footerNote: 'Aforos físicos reales, música en vivo y accesos verificados',
-      icon: Icons.sensors_rounded,
-      accentColor: AppColors.neonCyan,
-    ),
-    _ManifestoScene(
-      badge: 'ASISTENCIA A LA APP',
-      title: 'El Pulso Colectivo',
-      narrativeText:
-          'Colima Night cobra vida gracias a ti: Mientras más comunidad se sume, mejor y más precisa será nuestra brújula para saber exactamente cómo está el aforo esta noche. Conéctate y ayúdanos a mostrar la información más precisa del ambiente.',
-      footerNote: 'Telemetría comunitaria y presencia física en tiempo real',
-      icon: Icons.cell_tower_rounded,
-      accentColor: AppColors.neonGreen,
-    ),
-    _ManifestoScene(
       badge: 'NUESTRA COMUNIDAD',
-      title: 'Cuidar Cada Salida Juntos',
+      title: 'Cuidar Nuestras Salidas Juntos',
       narrativeText:
-          'Hecho con el corazón, espero y te sirva, ya sea para proteger nuestras salidas o construir entre todos, una comunidad que nunca vuelva a perder una noche.\n\nBienvenidos a Colima Night.',
+          'Colima Night cobra vida cuando tú la consultas, descubres nuevos rincones y compartes el valor de salir sobre seguro.\n\nHecho con el corazón, espero de verdad que te sirva.\n\nBienvenidos a Colima Night.',
       footerNote: 'La noche real de Colima en la palma de tu mano',
       icon: Icons.favorite_rounded,
       accentColor: AppColors.neonMagenta,
-    ),
-    _ManifestoScene(
-      badge: 'EL FUTURO • EXPANSIÓN ESTATAL',
-      title: 'Próximamente: Tecomán & Manzanillo',
-      narrativeText:
-          'Colima Night apenas comienza.\n\nConforme nuestra comunidad crezca y según la respuesta de ustedes, expandiremos este radar honesto hacia la costa y el puerto: Tecomán y Manzanillo.\n\nConstruyendo, paso a paso, la red de cobertura nocturna más confiable de todo el estado.',
-      footerNote: 'Expansión gradual impulsada por la respuesta comunitaria',
-      icon: Icons.waves_rounded,
-      accentColor: AppColors.neonCyan,
     ),
   ];
 

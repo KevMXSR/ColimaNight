@@ -125,7 +125,7 @@ class PatreonSupportModal extends ConsumerWidget {
                 border: Border.all(color: AppColors.glassBorder),
               ),
               child: Text(
-                'Tu aporte apoya directamente el desarrollo independiente de Colima Night: costea servidores en tiempo real, cartografía nocturna de alta precisión y el radar de aforos honesto.',
+                'Tu aporte apoya directamente el desarrollo independiente de Colima Night: costea servidores de alta velocidad, cartografía nocturna de alta precisión y la curaduría ética de datos.',
                 textAlign: TextAlign.center,
                 style: AppTypography.bodyMedium.copyWith(
                   color: AppColors.textPrimary,
@@ -180,7 +180,7 @@ class PatreonSupportModal extends ConsumerWidget {
             _TierCard(
               title: 'Mesa VIP Supporter 👑',
               price: '\$100 MXN',
-              subtitle: 'Financia la telemetría satelital y el monitoreo anti-incidentes 24/7',
+              subtitle: 'Financia la curaduría independiente, servidores e infraestructura ética de datos',
               perk: 'Corona Dorada VIP en perfil + Anuncios desactivados',
               borderColor: AppColors.neonAmber,
               isFeatured: true,

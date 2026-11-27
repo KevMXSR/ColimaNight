@@ -157,7 +157,7 @@ class _AuthModalState extends ConsumerState<AuthModal> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Explora libremente la vida nocturna de Colima o vincula tu cuenta oficial para interactuar con la comunidad.',
+              'Explora libremente los 30 locales de Colima y Villa de Álvarez con total privacidad, o vincula tu cuenta oficial sin rastreo invasivo.',
               textAlign: TextAlign.center,
               style: AppTypography.bodyMedium.copyWith(color: AppColors.textSecondary, height: 1.4),
             ),
@@ -291,7 +291,7 @@ class _AuthModalState extends ConsumerState<AuthModal> {
                 children: [
                   _benefitRow(Icons.favorite_rounded, AppColors.neonMagenta, 'Guarda tus antros y eventos favoritos'),
                   const SizedBox(height: 8),
-                  _benefitRow(Icons.wifi_tethering_rounded, AppColors.neonCyan, 'Telemetría comunitaria en tiempo real'),
+                  _benefitRow(Icons.verified_user_rounded, AppColors.neonCyan, '100% Privado: Sin rastreo invasivo de ubicación'),
                   const SizedBox(height: 8),
                   _benefitRow(Icons.workspace_premium_rounded, AppColors.neonAmber, 'Insignias de Supporter en tu perfil'),
                 ],

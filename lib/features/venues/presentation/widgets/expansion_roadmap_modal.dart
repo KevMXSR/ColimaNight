@@ -80,11 +80,15 @@ class ExpansionRoadmapModal extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 10),
             Text(
-              'El radar nocturno crece con la respuesta de nuestra comunidad.',
+              'Colima Night apenas comienza.\n\nConforme nuestra comunidad crezca y según la respuesta de ustedes, expandiremos esta guía honesta y respetuosa hacia la costa y el puerto: Tecomán y Manzanillo.\n\nConstruyendo, paso a paso, la red cultural y nocturna más confiable y segura de todo el estado.',
               textAlign: TextAlign.center,
-              style: AppTypography.caption.copyWith(color: AppColors.textSecondary, fontSize: 12.5),
+              style: AppTypography.bodyMedium.copyWith(
+                color: AppColors.textSecondary,
+                fontSize: 12.5,
+                height: 1.45,
+              ),
             ),
             const SizedBox(height: 20),
 
@@ -93,7 +97,7 @@ class ExpansionRoadmapModal extends StatelessWidget {
               title: 'Colima & Villa de Álvarez',
               badge: 'FASE 1 • ACTIVO EN VIVO',
               description:
-                  '27 Establecimientos verificados, cartelera semanal de eventos, telemetría comunitaria y pulso de aforos en tiempo real.',
+                  '30 Establecimientos verificados, cartelera semanal de eventos, fotos reales, horarios oficiales y privacidad total sin rastreo invasivo.',
               icon: Icons.check_circle_rounded,
               accentColor: AppColors.neonGreen,
               isActive: true,

@@ -54,15 +54,15 @@ void main() {
 
       // Header / Badge
       expect(find.textContaining('CARTA DEL CREADOR'), findsOneWidget);
-      expect(find.textContaining('El Origen & La Dedicatoria'), findsOneWidget);
+      expect(find.textContaining('El Origen & La Ilusión'), findsOneWidget);
 
       // Dedicated text from the author
       expect(
-        find.textContaining('Colima Night nació en el silencio de una madrugada'),
+        find.textContaining('Colima Night nació en el silencio de una madrugada con un sueño ambicioso'),
         findsOneWidget,
       );
       expect(
-        find.textContaining('De mí, y desde mi soledad, hacia la gente verdaderamente excepcional de Colima'),
+        find.textContaining('De mí, y desde mi soledad, quise construir una herramienta para que la gente verdaderamente excepcional de Colima'),
         findsOneWidget,
       );
 
@@ -88,10 +88,10 @@ void main() {
 
       // It must STILL be on Scene 1 (no auto-advance)
       expect(find.textContaining('CARTA DEL CREADOR'), findsOneWidget);
-      expect(find.textContaining('LA REALIDAD DE LA NOCHE'), findsNothing);
+      expect(find.textContaining('LA NOCHE REAL'), findsNothing);
     });
 
-    testWidgets('CinematicManifestoView advances manually through all 5 approved scenes',
+    testWidgets('CinematicManifestoView advances manually through all 3 approved scenes',
         (WidgetTester tester) async {
       await tester.pumpWidget(
         const ProviderScope(
@@ -110,58 +110,30 @@ void main() {
       await tester.pump(const Duration(milliseconds: 650));
 
       // Scene 2 text requested by user
-      expect(find.textContaining('LA REALIDAD DE LA NOCHE'), findsOneWidget);
+      expect(find.textContaining('LA NOCHE REAL'), findsOneWidget);
+      expect(find.textContaining('Evitando Noches Perdidas'), findsOneWidget);
       expect(
-        find.textContaining('en un salón, un bar, un lugar especial— termina en decepción'),
+        find.textContaining('donde la promesa de una salida no sabes donde puede acabar'),
         findsOneWidget,
       );
       expect(
-        find.textContaining('un ambiente diferente al que aspiraste'),
+        find.textContaining('Colima Night es tu filtro honesto'),
         findsOneWidget,
       );
 
-      // Scene 2 -> Tap forward button to Scene 3
+      // Scene 2 -> Tap forward button to Scene 3 ("Nuestra Comunidad & Bienvenida")
       await tester.tap(forwardIcon);
       await tester.pump(const Duration(milliseconds: 650));
 
       // Scene 3 text requested by user
-      expect(find.textContaining('EL RADAR HONESTO'), findsOneWidget);
-      expect(
-        find.textContaining('No es un directorio inflado ni trata de vender aforos falsos'),
-        findsOneWidget,
-      );
-      expect(
-        find.textContaining('Es el pulso real de la ciudad'),
-        findsOneWidget,
-      );
-
-      // Scene 3 -> Tap forward button to Scene 4 ("Asistencia a la App")
-      await tester.tap(forwardIcon);
-      await tester.pump(const Duration(milliseconds: 650));
-
-      // Scene 4 text requested by user
-      expect(find.textContaining('ASISTENCIA A LA APP'), findsOneWidget);
-      expect(
-        find.textContaining('Colima Night cobra vida gracias a ti'),
-        findsOneWidget,
-      );
-      expect(
-        find.textContaining('Mientras más comunidad se sume, mejor y más precisa será nuestra brújula'),
-        findsOneWidget,
-      );
-      expect(
-        find.textContaining('Conéctate y ayúdanos a mostrar la información más precisa del ambiente'),
-        findsOneWidget,
-      );
-
-      // Scene 4 -> Tap forward button to Scene 5 ("Nuestra Comunidad & Bienvenida")
-      await tester.tap(forwardIcon);
-      await tester.pump(const Duration(milliseconds: 650));
-
-      // Scene 5 text requested by user
       expect(find.textContaining('NUESTRA COMUNIDAD'), findsOneWidget);
+      expect(find.textContaining('Cuidar Nuestras Salidas Juntos'), findsOneWidget);
       expect(
-        find.textContaining('Hecho con el corazón, espero y te sirva'),
+        find.textContaining('Colima Night cobra vida cuando tú la consultas'),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('Hecho con el corazón, espero de verdad que te sirva.'),
         findsOneWidget,
       );
       expect(
@@ -169,19 +141,7 @@ void main() {
         findsOneWidget,
       );
 
-      // Scene 5 -> Tap forward button to Scene 6 ("El Futuro: Tecomán & Manzanillo")
-      await tester.tap(forwardIcon);
-      await tester.pump(const Duration(milliseconds: 650));
-
-      // Scene 6 text: Expansión Tecomán y Manzanillo
-      expect(find.textContaining('EL FUTURO • EXPANSIÓN ESTATAL'), findsOneWidget);
-      expect(find.textContaining('Próximamente: Tecomán & Manzanillo'), findsOneWidget);
-      expect(
-        find.textContaining('expandiremos este radar honesto hacia la costa y el puerto: Tecomán y Manzanillo'),
-        findsOneWidget,
-      );
-
-      // Final CTA button appears on Scene 6
+      // Final CTA button appears on Scene 3 (last scene)
       expect(find.text('ENTRAR A COLIMA NIGHT'), findsOneWidget);
     });
   });

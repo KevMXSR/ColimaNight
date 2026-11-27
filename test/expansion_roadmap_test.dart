@@ -22,7 +22,7 @@ void main() {
 
       // Verify header and description
       expect(find.text('Expansión Estatal'), findsOneWidget);
-      expect(find.textContaining('El radar nocturno crece con la respuesta de nuestra comunidad'), findsOneWidget);
+      expect(find.textContaining('expandiremos esta guía honesta y respetuosa hacia la costa y el puerto: Tecomán y Manzanillo'), findsOneWidget);
 
       // Verify Active zone
       expect(find.text('Colima & Villa de Álvarez'), findsOneWidget);
