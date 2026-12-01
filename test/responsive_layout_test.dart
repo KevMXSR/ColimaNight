@@ -5,6 +5,7 @@ import 'package:colima_night/core/utils/responsive_breakpoints.dart';
 import 'package:colima_night/features/venues/presentation/providers/venue_providers.dart';
 import 'package:colima_night/features/venues/presentation/widgets/hot_right_now_card.dart';
 import 'package:colima_night/features/venues/presentation/widgets/venue_card.dart';
+import 'package:colima_night/features/venues/presentation/widgets/venue_detail_bottom_sheet.dart';
 import 'package:colima_night/features/splash/presentation/views/cinematic_manifesto_view.dart';
 import 'package:colima_night/features/venues/presentation/widgets/weekly_events_sheet.dart';
 import 'package:colima_night/features/monetization/presentation/widgets/patreon_support_modal.dart';
@@ -212,6 +213,41 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
 
       expect(find.textContaining('CARTA DEL CREADOR'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('VenueDetailBottomSheet renders Hero, Estoy aquí and Action Dock without overflow on 320px width', (tester) async {
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+      setViewport(tester, 320, 640);
+
+      final scrollController = ScrollController();
+      addTearDown(scrollController.dispose);
+
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            home: Consumer(
+              builder: (context, ref, _) {
+                final venue = ref.watch(mockVenuesProvider).first;
+                return Scaffold(
+                  body: VenueDetailBottomSheet(
+                    venue: venue,
+                    scrollController: scrollController,
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 150));
+
+      expect(find.text('Mapa'), findsOneWidget);
+      expect(find.text('Estoy aquí'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });

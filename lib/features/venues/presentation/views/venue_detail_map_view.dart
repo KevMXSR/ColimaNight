@@ -90,11 +90,28 @@ class _VenueDetailMapViewState extends ConsumerState<VenueDetailMapView> {
   double _currentZoom = 15.2;
   AppMapStyle _selectedMapStyle = AppMapStyle.cyberNeon;
   int _barezzitoEasterEggStep = 0;
+  int _secretDebugTapCount = 0;
+  DateTime? _lastSecretDebugTap;
 
   @override
   void initState() {
     super.initState();
     _selectedVenueId = widget.venue.id;
+  }
+
+  void _handleSecretBadgeTap(BuildContext context, VenueModel currentVenue) {
+    final now = DateTime.now();
+    if (_lastSecretDebugTap != null &&
+        now.difference(_lastSecretDebugTap!).inMilliseconds > 1800) {
+      _secretDebugTapCount = 0;
+    }
+    _lastSecretDebugTap = now;
+    _secretDebugTapCount++;
+
+    if (_secretDebugTapCount >= 3) {
+      _secretDebugTapCount = 0;
+      _showTestAforoModal(context, currentVenue);
+    }
   }
 
   void _centerOnVenue(VenueModel venue) {
@@ -383,58 +400,28 @@ class _VenueDetailMapViewState extends ConsumerState<VenueDetailMapView> {
                           ),
                         ),
 
-                        // Badge de Zona Conurbada Colima & VDA
-                        GlassContainer(
-                          blur: 12,
-                          borderRadius: 20,
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 8,
-                                height: 8,
-                                decoration: const BoxDecoration(
-                                  color: AppColors.neonCyan,
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                'Colima - VDA • Libre de Costo',
-                                style: AppTypography.badgeLabel.copyWith(
-                                  color: Colors.white,
-                                  fontSize: 11,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        // Botón Modo Pruebas / Simular Aforo y Reportes
+                        // Badge de Zona Conurbada Colima & VDA (Gesto secreto 3 toques para pruebas)
                         GestureDetector(
-                          onTap: () => _showTestAforoModal(context, currentVenue),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                            decoration: BoxDecoration(
-                              color: AppColors.surfaceElevated.withOpacity(0.9),
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(color: AppColors.neonAmber),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: AppColors.neonAmber.withOpacity(0.3),
-                                  blurRadius: 8,
-                                ),
-                              ],
-                            ),
+                          onTap: () => _handleSecretBadgeTap(context, currentVenue),
+                          child: GlassContainer(
+                            blur: 12,
+                            borderRadius: 20,
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                             child: Row(
-                              mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Icon(Icons.tune_rounded, size: 16, color: AppColors.neonAmber),
-                                const SizedBox(width: 4),
+                                Container(
+                                  width: 8,
+                                  height: 8,
+                                  decoration: const BoxDecoration(
+                                    color: AppColors.neonCyan,
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
                                 Text(
-                                  'Probar Aforo',
+                                  'Colima - VDA • Libre de Costo',
                                   style: AppTypography.badgeLabel.copyWith(
-                                    color: AppColors.neonAmber,
+                                    color: Colors.white,
                                     fontSize: 11,
                                   ),
                                 ),
@@ -442,6 +429,8 @@ class _VenueDetailMapViewState extends ConsumerState<VenueDetailMapView> {
                             ),
                           ),
                         ),
+
+                        const SizedBox(width: 40),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -571,6 +560,7 @@ class _VenueDetailMapViewState extends ConsumerState<VenueDetailMapView> {
                     child: VenueDetailBottomSheet(
                       venue: currentVenue,
                       scrollController: ScrollController(),
+                      isInsideMapView: true,
                     ),
                   ),
                 ),
@@ -578,13 +568,14 @@ class _VenueDetailMapViewState extends ConsumerState<VenueDetailMapView> {
             )
           else
             DraggableScrollableSheet(
-              initialChildSize: 0.42,
-              minChildSize: 0.26,
-              maxChildSize: 0.88,
+              initialChildSize: 0.45,
+              minChildSize: 0.28,
+              maxChildSize: 0.92,
               builder: (context, scrollController) {
                 return VenueDetailBottomSheet(
                   venue: currentVenue,
                   scrollController: scrollController,
+                  isInsideMapView: true,
                 );
               },
             ),

@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:math' as math;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../domain/models/venue_model.dart';
+import '../../../checkin/domain/models/check_in_record.dart';
 
 enum VenueFilterChip {
   all('Todos'),
@@ -1338,13 +1340,26 @@ class VenuesNotifier extends StateNotifier<List<VenueModel>> {
     }).toList();
   }
 
-  /// Incrementa temporalmente la presencia comunitaria tras un check-in verificado de 40m
+  /// Incrementa temporalmente la presencia comunitaria tras un check-in verificado de 35m
   void incrementLivePresence(String venueId) {
     state = state.map((v) {
       if (v.id == venueId) {
         final currentPresence = v.livePresence;
         return v.copyWith(
           livePresenceCount: currentPresence + 1,
+        );
+      }
+      return v;
+    }).toList();
+  }
+
+  /// Decrementa la presencia comunitaria cuando el usuario pulsa "Ya salí" o cambia de lugar
+  void decrementLivePresence(String venueId) {
+    state = state.map((v) {
+      if (v.id == venueId) {
+        final currentPresence = v.livePresenceCount ?? v.livePresence;
+        return v.copyWith(
+          livePresenceCount: math.max(0, currentPresence - 1),
         );
       }
       return v;
@@ -1573,4 +1588,8 @@ final topRankedVenuesProvider = Provider<List<VenueModel>>((ref) {
   });
   return all.take(5).toList();
 });
+
+/// Pulso rápido de ambiente compartido voluntariamente por el usuario tras "Estoy aquí"
+final venueQuickVibePulseProvider =
+    StateProvider<Map<String, CheckInQuickVibe>>((ref) => {});
 

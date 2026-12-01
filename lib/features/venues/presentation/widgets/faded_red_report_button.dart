@@ -81,13 +81,17 @@ class FadedRedReportButton extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Text(
-                          'REPORTE DE INCIDENCIA ANONIMA',
-                          style: AppTypography.badgeLabel.copyWith(
-                            color: AppColors.neonRedAlert,
-                            letterSpacing: 0.8,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w800,
+                        Expanded(
+                          child: Text(
+                            'REPORTE DE INCIDENCIA ANONIMA',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTypography.badgeLabel.copyWith(
+                              color: AppColors.neonRedAlert,
+                              letterSpacing: 0.8,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w800,
+                            ),
                           ),
                         ),
                       ],

@@ -4,6 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/responsive_breakpoints.dart';
 import '../../../../core/widgets/glass_container.dart';
+import '../../../checkin/presentation/providers/check_in_provider.dart';
 import '../providers/auth_provider.dart';
 import '../../services/colima_oauth_service.dart';
 
@@ -104,6 +105,7 @@ class _AuthModalState extends ConsumerState<AuthModal> {
   @override
   Widget build(BuildContext context) {
     final user = ref.watch(authProvider);
+    final checkInState = ref.watch(checkInProvider);
 
     return Center(
       child: ConstrainedBox(
@@ -127,10 +129,11 @@ class _AuthModalState extends ConsumerState<AuthModal> {
           ),
         ],
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
           // Barra de arrastre táctil
           Container(
             width: 44,
@@ -297,6 +300,8 @@ class _AuthModalState extends ConsumerState<AuthModal> {
                 ],
               ),
             ),
+            const SizedBox(height: 12),
+            _buildNightPassportSection(checkInState),
           ] else ...[
             // Encabezado para Usuario Autenticado
             Stack(
@@ -457,6 +462,9 @@ class _AuthModalState extends ConsumerState<AuthModal> {
               const SizedBox(height: 16),
             ],
 
+            _buildNightPassportSection(checkInState),
+            const SizedBox(height: 16),
+
             // Botón de Cerrar Sesión / Volver a Invitado
             OutlinedButton.icon(
               onPressed: () {
@@ -487,8 +495,86 @@ class _AuthModalState extends ConsumerState<AuthModal> {
         ],
       ),
     ),
+    ),
   ),
 );
+  }
+
+  Widget _buildNightPassportSection(CheckInState checkInState) {
+    final medals = checkInState.earnedMedals;
+    final total = checkInState.totalVerifiedCheckIns;
+
+    return GlassContainer(
+      blur: 8,
+      borderRadius: 16,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      borderColor: AppColors.neonCyan.withOpacity(0.35),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.military_tech_rounded, color: AppColors.neonAmber, size: 18),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Tu Pasaporte Nocturno',
+                  style: AppTypography.bodyBold.copyWith(color: Colors.white, fontSize: 13),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(
+                  color: AppColors.neonCyan.withOpacity(0.14),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  '$total ${total == 1 ? 'registro' : 'registros'}',
+                  style: const TextStyle(
+                    color: AppColors.neonCyan,
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          if (medals.isEmpty)
+            Text(
+              'Toca "Estoy aquí" al llegar a cualquier establecimiento para desbloquear tus insignias locales.',
+              style: AppTypography.caption.copyWith(
+                color: AppColors.textSecondary,
+                fontSize: 11,
+                height: 1.35,
+              ),
+            )
+          else
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: medals.map((medal) {
+                return Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: AppColors.neonAmber.withOpacity(0.14),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: AppColors.neonAmber.withOpacity(0.45)),
+                  ),
+                  child: Text(
+                    '🏅 $medal',
+                    style: const TextStyle(
+                      color: AppColors.neonAmber,
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+        ],
+      ),
+    );
   }
 
   Widget _socialLoginButton({

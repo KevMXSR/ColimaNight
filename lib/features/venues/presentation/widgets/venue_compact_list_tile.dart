@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/app_venue_image.dart';
 import '../../../../core/widgets/glass_container.dart';
+import '../../../checkin/presentation/providers/check_in_provider.dart';
 import '../../domain/models/venue_model.dart';
 import '../../domain/utils/venue_schedule_evaluator.dart';
 
 /// Tarjeta de lista compacta y estilizada para escanear rápidamente la vida nocturna
-class VenueCompactListTile extends StatelessWidget {
+class VenueCompactListTile extends ConsumerWidget {
   final VenueModel venue;
   final int? rankNumber;
   final VoidCallback onTap;
@@ -20,22 +22,27 @@ class VenueCompactListTile extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final scheduleStatus = venue.dynamicScheduleStatus;
-    final occupancyColor = !scheduleStatus.isOpenNow
-        ? Colors.grey.shade700
-        : (venue.capacityPercent >= 85
-            ? AppColors.neonRedAlert
-            : venue.capacityPercent >= 65
-                ? AppColors.neonAmber
-                : AppColors.neonGreen);
+    final isCheckedInHere = ref.watch(checkInProvider).isCheckedInAt(venue.id);
+    final occupancyColor = isCheckedInHere
+        ? AppColors.neonGreen
+        : (!scheduleStatus.isOpenNow
+            ? Colors.grey.shade700
+            : (venue.capacityPercent >= 85
+                ? AppColors.neonRedAlert
+                : venue.capacityPercent >= 65
+                    ? AppColors.neonAmber
+                    : AppColors.neonGreen));
 
     Widget tileContent = GlassContainer(
       borderRadius: 16,
       padding: const EdgeInsets.all(10),
-      borderColor: scheduleStatus.isOpenNow
-          ? AppColors.glassBorder.withOpacity(0.5)
-          : Colors.white12,
+      borderColor: isCheckedInHere
+          ? AppColors.neonGreen.withOpacity(0.75)
+          : (scheduleStatus.isOpenNow
+              ? AppColors.glassBorder.withOpacity(0.5)
+              : Colors.white12),
       fillColor: scheduleStatus.isOpenNow
           ? AppColors.surfaceElevated.withOpacity(0.65)
           : AppColors.surface.withOpacity(0.35),
@@ -104,37 +111,56 @@ class VenueCompactListTile extends StatelessWidget {
                         ),
                       ),
                     ),
-                    // Horario / Apertura
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: scheduleStatus.badgeType.backgroundColor,
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(
-                          color: scheduleStatus.badgeType.borderColor,
-                          width: 0.8,
+                    if (isCheckedInHere) ...[
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: AppColors.neonGreen.withOpacity(0.18),
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(color: AppColors.neonGreen, width: 0.9),
+                        ),
+                        child: const Text(
+                          '● Estás aquí',
+                          style: TextStyle(
+                            fontSize: 9,
+                            color: AppColors.neonGreen,
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
                       ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            scheduleStatus.badgeType.icon,
-                            size: scheduleStatus.isOpenNow ? 5 : 8,
-                            color: scheduleStatus.badgeType.color,
+                    ] else ...[
+                      // Horario / Apertura
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: scheduleStatus.badgeType.backgroundColor,
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(
+                            color: scheduleStatus.badgeType.borderColor,
+                            width: 0.8,
                           ),
-                          const SizedBox(width: 3),
-                          Text(
-                            scheduleStatus.badgeLabel,
-                            style: TextStyle(
-                              fontSize: 9,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              scheduleStatus.badgeType.icon,
+                              size: scheduleStatus.isOpenNow ? 5 : 8,
                               color: scheduleStatus.badgeType.color,
-                              fontWeight: FontWeight.w700,
                             ),
-                          ),
-                        ],
+                            const SizedBox(width: 3),
+                            Text(
+                              scheduleStatus.badgeLabel,
+                              style: TextStyle(
+                                fontSize: 9,
+                                color: scheduleStatus.badgeType.color,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
+                    ],
                   ],
                 ),
                 const SizedBox(height: 3),

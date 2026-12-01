@@ -62,13 +62,10 @@ class ColimaGeoConstants {
   static const double boundingBoxEast = -103.6650;
 
   // --------------------------------------------------------------------------
-  // Parámetros de "Proof of Proximity" (Validación Antifraude de Reportes)
+  // Parámetros de "Proof of Proximity" (Validación Voluntaria de Presencia)
   // --------------------------------------------------------------------------
-  /// Radio estándar de validación de proximidad en metros (40 m para precisión de local/terraza)
-  static const double proofOfProximityRadiusMeters = 40.0;
-
-  /// Radio extendido para macro-plazas o macro-recintos (ej. Zentralia, Plaza Las Pérgolas, La Petatera)
-  static const double macroVenueProximityRadiusMeters = 280.0;
+  /// Radio estándar de validación de proximidad en metros (35 m para precisión de local/terraza)
+  static const double proofOfProximityRadiusMeters = 35.0;
 
   /// Antigüedad máxima del fix GPS en segundos para considerar válido el reporte
   static const int maxGpsFixAgeSeconds = 45;

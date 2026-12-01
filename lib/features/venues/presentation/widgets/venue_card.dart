@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/app_venue_image.dart';
 import '../../../../core/widgets/glass_container.dart';
 import '../../../../core/widgets/neon_badge.dart';
+import '../../../checkin/presentation/providers/check_in_provider.dart';
 import '../../domain/models/venue_model.dart';
 import '../../domain/utils/venue_schedule_evaluator.dart';
 
-class VenueCard extends StatelessWidget {
+class VenueCard extends ConsumerWidget {
   final VenueModel venue;
   final VoidCallback onTap;
 
@@ -18,12 +20,16 @@ class VenueCard extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final scheduleStatus = venue.dynamicScheduleStatus;
+    final isCheckedInHere = ref.watch(checkInProvider).isCheckedInAt(venue.id);
+
     Widget cardContent = GlassContainer(
       borderRadius: 22,
       padding: EdgeInsets.zero,
-      borderColor: scheduleStatus.isOpenNow ? AppColors.glassBorder : Colors.white12,
+      borderColor: isCheckedInHere
+          ? AppColors.neonGreen.withOpacity(0.8)
+          : (scheduleStatus.isOpenNow ? AppColors.glassBorder : Colors.white12),
       fillColor: scheduleStatus.isOpenNow
           ? AppColors.surfaceElevated.withOpacity(0.85)
           : AppColors.surface.withOpacity(0.4),
@@ -133,7 +139,31 @@ class VenueCard extends StatelessWidget {
 
                       List<Widget> buildPresenceBadges() {
                         return [
-                          if (scheduleStatus.isOpenNow)
+                          if (isCheckedInHere)
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: AppColors.neonGreen.withOpacity(0.22),
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(color: AppColors.neonGreen, width: 1.1),
+                              ),
+                              child: const Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(Icons.check_circle_rounded, size: 11, color: AppColors.neonGreen),
+                                  SizedBox(width: 4),
+                                  Text(
+                                    'Estás aquí',
+                                    style: TextStyle(
+                                      color: AppColors.neonGreen,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            )
+                          else if (scheduleStatus.isOpenNow)
                             NeonBadge.livePresence(venue.livePresence)
                           else
                             Container(

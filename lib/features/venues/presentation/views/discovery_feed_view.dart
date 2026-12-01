@@ -15,6 +15,7 @@ import '../widgets/top_ranking_podium_bar.dart';
 import '../widgets/live_acts_lineup_section.dart';
 import '../widgets/faded_red_report_button.dart';
 import '../widgets/expansion_roadmap_modal.dart';
+import '../widgets/venue_detail_bottom_sheet.dart';
 import 'venue_detail_map_view.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../../auth/presentation/widgets/auth_modal.dart';
@@ -26,7 +27,12 @@ import '../../../splash/presentation/views/cinematic_manifesto_view.dart';
 class DiscoveryFeedView extends ConsumerWidget {
   const DiscoveryFeedView({super.key});
 
-  void _navigateToDetail(BuildContext context, WidgetRef ref, VenueModel venue) {
+  void _openVenueDetail(BuildContext context, WidgetRef ref, VenueModel venue) {
+    ref.read(selectedVenueProvider.notifier).state = venue;
+    VenueDetailBottomSheet.show(context, venue);
+  }
+
+  void _openFullMap(BuildContext context, WidgetRef ref, VenueModel venue) {
     ref.read(selectedVenueProvider.notifier).state = venue;
     Navigator.of(context).push(
       PageRouteBuilder(
@@ -305,7 +311,7 @@ class DiscoveryFeedView extends ConsumerWidget {
                               onTap: () {
                                 final target = hotVenue ??
                                     (filteredVenues.isNotEmpty ? filteredVenues.first : allVenues.first);
-                                _navigateToDetail(context, ref, target);
+                                _openFullMap(context, ref, target);
                               },
                               child: Container(
                                 padding: EdgeInsets.symmetric(
@@ -426,7 +432,7 @@ class DiscoveryFeedView extends ConsumerWidget {
               SliverToBoxAdapter(
                 child: HotRightNowCard(
                   venue: hotVenue,
-                  onTap: () => _navigateToDetail(context, ref, hotVenue),
+                  onTap: () => _openVenueDetail(context, ref, hotVenue),
                 ),
               ),
             ],
@@ -436,7 +442,7 @@ class DiscoveryFeedView extends ConsumerWidget {
               SliverToBoxAdapter(
                 child: TopRankingPodiumBar(
                   topVenues: topRanked,
-                  onVenueTap: (v) => _navigateToDetail(context, ref, v),
+                  onVenueTap: (v) => _openVenueDetail(context, ref, v),
                 ),
               ),
 
@@ -617,12 +623,12 @@ class DiscoveryFeedView extends ConsumerWidget {
                       viewMode == ViewMode.cards
                           ? VenueCard(
                               venue: venue,
-                              onTap: () => _navigateToDetail(context, ref, venue),
+                              onTap: () => _openVenueDetail(context, ref, venue),
                             )
                           : VenueCompactListTile(
                               venue: venue,
                               rankNumber: i + 1,
-                              onTap: () => _navigateToDetail(context, ref, venue),
+                              onTap: () => _openVenueDetail(context, ref, venue),
                             ),
                     );
                     // Intercala tarjeta publicitaria nativa Cyber-Night cada 6 establecimientos

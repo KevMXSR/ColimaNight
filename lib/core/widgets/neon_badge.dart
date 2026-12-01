@@ -60,7 +60,7 @@ class NeonBadge extends StatelessWidget {
       badgeColor = AppColors.neonAmber;
       iconData = Icons.local_fire_department_rounded;
     } else {
-      labelText = showRadius ? '$count+ en vivo (40m)' : '$count+ en vivo';
+      labelText = showRadius ? '$count+ en vivo (35m)' : '$count+ en vivo';
       badgeColor = AppColors.neonRedAlert;
       iconData = Icons.sensors_rounded;
     }

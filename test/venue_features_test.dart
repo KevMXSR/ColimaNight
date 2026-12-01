@@ -485,10 +485,10 @@ void main() {
       }
     });
 
-    testWidgets('VenueDetailBottomSheet renders Ambiente section and opens fullscreen responsive lightbox', (tester) async {
+    testWidgets('VenueDetailBottomSheet prioritizes Hero photos and "Estoy aquí" above the fold and opens Ambiente lightbox', (tester) async {
       final container = ProviderContainer();
       final venues = container.read(mockVenuesProvider);
-      final venueWithPhotos = venues.firstWhere((v) => v.ambientPhotos.isNotEmpty);
+      final venueWithPhotos = venues.firstWhere((v) => v.ambientPhotos.isNotEmpty && v.isOpenNow);
 
       final scrollController = ScrollController();
       addTearDown(scrollController.dispose);
@@ -508,16 +508,25 @@ void main() {
 
       await tester.pumpAndSettle();
 
-      // Scroll down to the Ambiente section
-      scrollController.jumpTo(1200);
+      // Hero "Ver en Mapa" button, Action Dock, and "Estoy aquí" must appear immediately above the fold
+      expect(find.text('Ver en Mapa'), findsOneWidget);
+      expect(find.text('Estoy aquí'), findsOneWidget);
+      expect(find.text('Cómo llegar'), findsOneWidget);
+      expect(find.text('DiDi / Uber'), findsOneWidget);
+
+      // Scroll down to the Ambiente strip section cleanly
+      final ambienteHeader = find.text('AMBIENTE');
+      await tester.ensureVisible(ambienteHeader);
       await tester.pumpAndSettle();
 
       // Ensure 'AMBIENTE' section header is present
-      expect(find.text('AMBIENTE'), findsOneWidget);
+      expect(ambienteHeader, findsOneWidget);
       expect(find.text('Fotografías del lugar'), findsOneWidget);
 
       // Tap on the first ambient photo thumbnail to open fullscreen lightbox
       final heroThumb = find.byType(Hero).first;
+      await tester.ensureVisible(heroThumb);
+      await tester.pumpAndSettle();
       await tester.tap(heroThumb);
       await tester.pumpAndSettle();
 

@@ -5,26 +5,26 @@ import 'package:colima_night/features/map/domain/models/venue_location.dart';
 import 'package:colima_night/features/geolocation/services/colima_location_service.dart';
 
 void main() {
-  group('Phase 1 - 40m Geofence & Geolocation Audit Tests', () {
-    test('proofOfProximityRadiusMeters is configured to exactly 40.0 meters', () {
-      expect(ColimaGeoConstants.proofOfProximityRadiusMeters, equals(40.0));
+  group('Phase 1 - 35m Geofence & Geolocation Audit Tests', () {
+    test('proofOfProximityRadiusMeters is configured to exactly 35.0 meters', () {
+      expect(ColimaGeoConstants.proofOfProximityRadiusMeters, equals(35.0));
     });
 
-    test('All verified venues default to the 40m geofence radius', () {
+    test('All verified venues default to the 35m geofence radius', () {
       final venues = VenueLocation.verifiedColimaVenues;
       expect(venues, isNotEmpty);
 
       for (final venue in venues) {
         expect(
           venue.geofenceRadiusMeters,
-          equals(40.0),
-          reason: 'Venue ${venue.name} must have an 40m geofence radius',
+          equals(35.0),
+          reason: 'Venue ${venue.name} must have a 35m geofence radius',
         );
       }
     });
 
     test('Haversine distance calculation is mathematically precise for Colima coordinates', () {
-      // Coordenadas conocidas: Jardín Libertad a Estación Colimita Andador Centro (~150m)
+      // Coordenadas conocidas: Jardín Libertad a Estación Colimita Andador Centro (~44.48m)
       const double jardinLat = 19.2435;
       const double jardinLng = -103.7275;
 
@@ -38,43 +38,40 @@ void main() {
         colimitaLng,
       );
 
-      // Distancia entre 19.2435 y 19.2439 en misma longitud es ~44.48 metros
-      expect(distance, greaterThan(40.0));
+      expect(distance, greaterThan(35.0));
       expect(distance, lessThan(50.0));
     });
 
-    test('Proximity service evaluates isWithinGeofence correctly against 40m limit', () {
+    test('Proximity service evaluates isWithinGeofence correctly against 35m limit', () {
       final service = ColimaLocationService();
-      final venue = VenueLocation.verifiedColimaVenues.first; // Cervecería de la Costa - Tercer Anillo
+      final venue = VenueLocation.verifiedColimaVenues.first;
 
-      // 1. Usuario a ~16 metros del antro -> isWithinGeofence debe ser true
-      // Un desplazamiento de ~0.00015 grados en latitud corresponde a ~16 metros
+      // 1. Usuario a ~16 metros del establecimiento -> isWithinGeofence debe ser true
       final estimateNear = service.calculateProximity(
         userLat: venue.coordinates.latitude + 0.00015,
         userLng: venue.coordinates.longitude,
         venue: venue,
       );
 
-      expect(estimateNear.distanceMeters, lessThan(40.0));
+      expect(estimateNear.distanceMeters, lessThan(35.0));
       expect(estimateNear.isWithinGeofence, isTrue);
 
-      // 2. Usuario a ~133 metros del antro -> isWithinGeofence debe ser false (excede los 40m)
-      // Un desplazamiento de ~0.0012 grados en latitud corresponde a ~133 metros
+      // 2. Usuario a ~133 metros del establecimiento -> isWithinGeofence debe ser false
       final estimateFar = service.calculateProximity(
         userLat: venue.coordinates.latitude + 0.0012,
         userLng: venue.coordinates.longitude,
         venue: venue,
       );
 
-      expect(estimateFar.distanceMeters, greaterThan(40.0));
+      expect(estimateFar.distanceMeters, greaterThan(35.0));
       expect(estimateFar.isWithinGeofence, isFalse);
     });
 
-    test('Proof of Proximity token rejects user outside 40m geofence', () {
+    test('Proof of Proximity token rejects user outside 35m geofence', () {
       final service = ColimaLocationService();
       final venue = VenueLocation.verifiedColimaVenues.first;
 
-      // Posición fuera del radio de 40m (~150m de distancia)
+      // Posición fuera del radio de 35m (~145m de distancia)
       final farPosition = Position(
         latitude: venue.coordinates.latitude + 0.0013,
         longitude: venue.coordinates.longitude,
@@ -96,14 +93,14 @@ void main() {
       );
 
       expect(token.isValid, isFalse);
-      expect(token.rejectionReason, contains('40 m'));
+      expect(token.rejectionReason, contains('35 m'));
     });
 
-    test('Proof of Proximity token approves user within 40m geofence with high accuracy', () {
+    test('Proof of Proximity token approves user within 35m geofence with high accuracy', () {
       final service = ColimaLocationService();
       final venue = VenueLocation.verifiedColimaVenues.first;
 
-      // Posición dentro del radio de 40m (~22m de distancia)
+      // Posición dentro del radio de 35m (~22m de distancia)
       final nearPosition = Position(
         latitude: venue.coordinates.latitude + 0.0002,
         longitude: venue.coordinates.longitude,
@@ -126,14 +123,13 @@ void main() {
 
       expect(token.isValid, isTrue);
       expect(token.verificationHash, isNotNull);
-      expect(token.verifiedDistanceMeters, lessThan(40.0));
+      expect(token.verifiedDistanceMeters, lessThan(35.0));
     });
 
     test('Proof of Proximity rejects mock/spoofed GPS location regardless of distance', () {
       final service = ColimaLocationService();
       final venue = VenueLocation.verifiedColimaVenues.first;
 
-      // Posición a 0 metros pero con flag isMocked = true
       final mockedPosition = Position(
         latitude: venue.coordinates.latitude,
         longitude: venue.coordinates.longitude,
