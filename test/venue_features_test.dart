@@ -534,5 +534,61 @@ void main() {
       expect(find.text('Foto 1 de ${venueWithPhotos.ambientPhotos.length}'), findsOneWidget);
       expect(find.byIcon(Icons.close_rounded), findsWidgets);
     });
+
+    testWidgets('VenueDetailBottomSheet dynamically switches pulse label between afternoon (Cómo va la tarde) and night (El pulso de la noche)', (tester) async {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      final venues = container.read(mockVenuesProvider);
+      final afternoonVenue = venues.firstWhere((v) => v.id == 'costa_tercer_anillo');
+
+      final scrollAfternoon = ScrollController();
+      addTearDown(scrollAfternoon.dispose);
+
+      // 1. Tarde (3:30 PM) -> "Cómo va la tarde:"
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            home: Scaffold(
+              body: VenueDetailBottomSheet(
+                venue: afternoonVenue,
+                scrollController: scrollAfternoon,
+                referenceTime: DateTime(2026, 12, 1, 15, 30),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.text('Cómo va la tarde:'));
+      await tester.pumpAndSettle();
+      expect(find.text('Cómo va la tarde:'), findsOneWidget);
+      expect(find.text('El pulso de la noche:'), findsNothing);
+
+      // 2. Noche (6:30 PM -> posterior al corte 6:00 PM) -> "El pulso de la noche:"
+      final scrollNight = ScrollController();
+      addTearDown(scrollNight.dispose);
+
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            home: Scaffold(
+              body: VenueDetailBottomSheet(
+                venue: afternoonVenue,
+                scrollController: scrollNight,
+                referenceTime: DateTime(2026, 12, 1, 18, 30),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.text('El pulso de la noche:'));
+      await tester.pumpAndSettle();
+      expect(find.text('El pulso de la noche:'), findsOneWidget);
+      expect(find.text('Cómo va la tarde:'), findsNothing);
+    });
   });
 }

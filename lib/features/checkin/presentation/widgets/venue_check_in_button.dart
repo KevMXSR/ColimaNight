@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/utils/colima_time_context.dart';
 import '../../../transport/presentation/providers/transport_provider.dart';
 import '../../../venues/domain/models/venue_model.dart';
 import '../../../venues/domain/utils/venue_schedule_evaluator.dart';
@@ -17,12 +18,14 @@ class VenueCheckInButton extends ConsumerWidget {
   final VenueModel venue;
   final EdgeInsetsGeometry? margin;
   final VoidCallback? onOpenNavigation;
+  final DateTime? referenceTime;
 
   const VenueCheckInButton({
     super.key,
     required this.venue,
     this.margin,
     this.onOpenNavigation,
+    this.referenceTime,
   });
 
   Future<void> _openGoogleMapsDirections() async {
@@ -41,14 +44,6 @@ class VenueCheckInButton extends ConsumerWidget {
   String _formatDistance(double meters) {
     if (meters < 1000) return '${meters.round()} m';
     return '${(meters / 1000).toStringAsFixed(1)} km';
-  }
-
-  String _communityPulseHeadline(VenueModel venue) {
-    final count = venue.livePresence;
-    if (count >= 20) return '🔥 ¡Noche encendida! $count+ personas aquí';
-    if (count >= 5) return '✨ Ambiente tomando ritmo ahorita';
-    if (count > 0) return '👋 Primeros asistentes disfrutando hoy';
-    return '¿Ya llegaste a ${venue.name}?';
   }
 
   double _pulseProgress(int count) {
@@ -443,7 +438,11 @@ class VenueCheckInButton extends ConsumerWidget {
               Expanded(
                 child: Text(
                   isScheduleOpen
-                      ? _communityPulseHeadline(venue)
+                      ? ColimaTimeContext.checkInHeadline(
+                          venue.name,
+                          venue.livePresence,
+                          referenceTime: referenceTime,
+                        )
                       : '¿Ya estás en ${venue.name}?',
                   style: AppTypography.bodyBold.copyWith(
                     color: Colors.white,

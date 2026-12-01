@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/utils/colima_time_context.dart';
 import '../../../../core/utils/responsive_breakpoints.dart';
 import '../../../../core/widgets/glass_container.dart';
 import '../../../../core/widgets/dynamic_brand_background.dart';
@@ -456,7 +457,9 @@ class DiscoveryFeedView extends ConsumerWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          searchQuery.isEmpty ? 'EXPLORA LA NOCHE' : 'RESULTADOS',
+                          searchQuery.isEmpty
+                              ? ColimaTimeContext.exploreFeedTitle()
+                              : 'RESULTADOS',
                           style: AppTypography.h3.copyWith(
                             letterSpacing: 0.5,
                             color: AppColors.textSecondary,

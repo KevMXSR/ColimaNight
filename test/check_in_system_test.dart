@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:colima_night/core/utils/colima_time_context.dart';
 import 'package:colima_night/core/widgets/neon_badge.dart';
 import 'package:colima_night/features/checkin/domain/models/check_in_record.dart';
 import 'package:colima_night/features/checkin/presentation/providers/check_in_provider.dart';
@@ -297,6 +298,86 @@ void main() {
       expect(find.text('Cómo llegar'), findsOneWidget);
       expect(find.text('DiDi / Uber'), findsOneWidget);
       expect(find.textContaining('Voy para allá'), findsNothing);
+    });
+  });
+
+  group('ColimaTimeContext Time-of-Day Adaptation Tests (Morning / Afternoon / 6 PM Night Cutoff)', () {
+    test('Adapts pulse label, feed title and check-in headline across morning, afternoon and 6:00 PM night cutoff', () {
+      final morning = DateTime(2026, 12, 1, 10, 30);
+      final afternoon = DateTime(2026, 12, 1, 15, 30);
+      final lateAfternoon = DateTime(2026, 12, 1, 17, 59);
+      final nightStart = DateTime(2026, 12, 1, 18, 0);
+      final midnight = DateTime(2026, 12, 2, 1, 30);
+
+      expect(ColimaTimeContext.currentPeriod(morning), DayPeriodSegment.morning);
+      expect(ColimaTimeContext.pulseSectionLabel(morning), 'El pulso del momento:');
+      expect(ColimaTimeContext.exploreFeedTitle(morning), 'EXPLORA EL MOMENTO');
+      expect(
+        ColimaTimeContext.checkInHeadline('Cervecería de la Costa', 24, referenceTime: morning),
+        '🔥 ¡Ambiente al 100 ahora! 24+ personas aquí',
+      );
+
+      expect(ColimaTimeContext.currentPeriod(afternoon), DayPeriodSegment.afternoon);
+      expect(ColimaTimeContext.currentPeriod(lateAfternoon), DayPeriodSegment.afternoon);
+      expect(ColimaTimeContext.pulseSectionLabel(afternoon), 'Cómo va la tarde:');
+      expect(ColimaTimeContext.exploreFeedTitle(afternoon), 'EXPLORA ESTA TARDE');
+      expect(
+        ColimaTimeContext.checkInHeadline('La Chintola', 24, referenceTime: afternoon),
+        '🔥 ¡Tarde prendida! 24+ personas aquí',
+      );
+      expect(
+        ColimaTimeContext.checkInHeadline('La Chintola', 8, referenceTime: afternoon),
+        '✨ La tarde está tomando ritmo',
+      );
+
+      expect(ColimaTimeContext.currentPeriod(nightStart), DayPeriodSegment.night);
+      expect(ColimaTimeContext.currentPeriod(midnight), DayPeriodSegment.night);
+      expect(ColimaTimeContext.pulseSectionLabel(nightStart), 'El pulso de la noche:');
+      expect(ColimaTimeContext.exploreFeedTitle(nightStart), 'EXPLORA LA NOCHE');
+      expect(
+        ColimaTimeContext.checkInHeadline('El Guachi', 24, referenceTime: nightStart),
+        '🔥 ¡Noche encendida! 24+ personas aquí',
+      );
+    });
+
+    testWidgets('VenueCheckInButton renders afternoon headline without night jargon when open during afternoon', (tester) async {
+      const afternoonVenue = VenueModel(
+        id: 'costa_tercer_anillo',
+        name: 'Cervecería de la Costa - Tercer Anillo',
+        category: 'Taproom & Terraza',
+        zone: 'Tercer Anillo',
+        description: 'Terraza vespertina',
+        coverImageUrl: 'assets/images/venues/costa_tercer_anillo.jpg',
+        galleryUrls: ['assets/images/venues/costa_tercer_anillo.jpg'],
+        rating: 4.8,
+        reviewsCount: 100,
+        capacityPercent: 75,
+        latitude: 19.2433,
+        longitude: -103.7247,
+        vibeGenre: 'Craft & Rock',
+        schedule: '11:00 AM - 11:00 PM',
+        isOpenNow: true,
+        livePresenceCount: 25,
+      );
+
+      final afternoonRef = DateTime(2026, 12, 1, 15, 30);
+
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            home: Scaffold(
+              body: VenueCheckInButton(
+                venue: afternoonVenue,
+                referenceTime: afternoonRef,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.textContaining('¡Tarde prendida!'), findsOneWidget);
+      expect(find.textContaining('Noche encendida'), findsNothing);
     });
   });
 }

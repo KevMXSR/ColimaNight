@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
+import '../../../../core/utils/colima_time_context.dart';
 import '../../../../core/utils/responsive_breakpoints.dart';
 import '../../../../core/widgets/app_venue_image.dart';
 import '../../../../core/widgets/glass_container.dart';
@@ -19,6 +20,7 @@ class VenueDetailBottomSheet extends ConsumerWidget {
   final ScrollController scrollController;
   final bool isInsideMapView;
   final VoidCallback? onOpenMap;
+  final DateTime? referenceTime;
 
   const VenueDetailBottomSheet({
     super.key,
@@ -26,6 +28,7 @@ class VenueDetailBottomSheet extends ConsumerWidget {
     required this.scrollController,
     this.isInsideMapView = false,
     this.onOpenMap,
+    this.referenceTime,
   });
 
   static Future<void> show(BuildContext context, VenueModel venue) {
@@ -106,7 +109,7 @@ class VenueDetailBottomSheet extends ConsumerWidget {
     if (count >= 20) return '$count+ personas confirmaron presencia hoy';
     if (count >= 5) return 'Ambiente animado (participación en ascenso)';
     if (count > 0) return 'Primeros asistentes disfrutando ahora';
-    return 'Aún sin registros hoy • ¡Sé el primero!';
+    return 'Aún sin registros ahorita • ¡Sé el primero!';
   }
 
   @override
@@ -269,6 +272,7 @@ class VenueDetailBottomSheet extends ConsumerWidget {
                 venue: currentVenue,
                 margin: EdgeInsets.zero,
                 onOpenNavigation: () => _openNavigation(currentVenue),
+                referenceTime: referenceTime,
               ),
               const SizedBox(height: 12),
 
@@ -401,7 +405,10 @@ class VenueDetailBottomSheet extends ConsumerWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Pulso de la Noche:', style: AppTypography.bodyBold),
+                              Text(
+                                ColimaTimeContext.pulseSectionLabel(referenceTime),
+                                style: AppTypography.bodyBold,
+                              ),
                               const SizedBox(height: 2),
                               Text(
                                 _communitySummaryText(currentVenue),
