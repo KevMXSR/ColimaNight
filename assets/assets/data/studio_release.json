@@ -1,0 +1,8 @@
+{
+  "versionCode": 3,
+  "versionName": "1.2.0",
+  "publishedAt": "2026-12-17",
+  "changelog": "Studio v1.2.0: replicación automática en 4 sucursales Kukara, catálogo completo de 40 locales, sincronización OTA y split-ABI ligero.",
+  "apkUrlArm64": "https://github.com/Kevmxsr/ColimaNight/releases/download/studio-v1.2.0/app-arm64-v8a-studioapp-release.apk",
+  "apkUrlUniversal": "https://github.com/Kevmxsr/ColimaNight/releases/download/studio-v1.2.0/app-studioapp-release.apk"
+}

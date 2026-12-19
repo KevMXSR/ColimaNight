@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aviso de Privacidad — Colima Night</title>
+  <meta name="description" content="Aviso de Privacidad oficial de Colima Night: uso de GPS únicamente en primer plano (35m para Estoy aquí), cero rastreo en segundo plano, Modo Invitado local y manejo seguro de vinculación con Google, Apple y Meta.">
+  <meta name="theme-color" content="#0A0A0F">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="canonical" href="https://kevmxsr.github.io/ColimaNight/privacy.html">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Syne:wght@700;800&display=swap');
+
+    :root {
+      --bg: #06070b;
+      --surface: rgba(19, 19, 31, 0.82);
+      --surface-elevated: rgba(27, 27, 44, 0.9);
+      --border: rgba(255, 255, 255, 0.12);
+      --border-cyan: rgba(0, 240, 255, 0.28);
+      --text-primary: #f8f9fd;
+      --text-secondary: #a5a6ba;
+      --text-muted: #7b7d96;
+      --cyan: #00f0ff;
+      --violet: #8a2be2;
+      --magenta: #ff007f;
+      --green: #00ff88;
+      --amber: #ffb800;
+      --red: #ff3366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 240, 255, 0.10), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(138, 43, 226, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(255, 0, 127, 0.08), transparent 42%);
+      color: var(--text-primary);
+      font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding: 20px 16px 56px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--violet), var(--magenta), var(--cyan));
+      padding: 2px;
+      flex-shrink: 0;
+      box-shadow: 0 0 22px -6px rgba(0, 240, 255, 0.5);
+    }
+
+    .brand-icon-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: #0a0a0f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-kicker {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .brand-name {
+      font-family: 'Syne', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--border-cyan);
+      background: rgba(0, 240, 255, 0.09);
+    }
+
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-color: var(--border-cyan);
+      box-shadow: 0 0 36px -14px rgba(0, 240, 255, 0.35);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 255, 136, 0.12);
+      border: 1px solid rgba(0, 255, 136, 0.32);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    h1 {
+      font-family: 'Syne', system-ui, sans-serif;
+      font-size: clamp(26px, 4.5vw, 38px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--cyan), #c084fc, var(--magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead {
+      color: var(--text-secondary);
+      font-size: 15.5px;
+      max-width: 68ch;
+      margin-bottom: 18px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 13px;
+    }
+
+    .meta-item span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    .meta-item strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .summary-tile {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .summary-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-cyan);
+    }
+
+    .summary-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .tag-cyan { color: var(--cyan); }
+    .tag-green { color: var(--green); }
+    .tag-amber { color: var(--amber); }
+    .tag-magenta { color: var(--magenta); }
+
+    .summary-tile h2 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #ffffff;
+    }
+
+    .summary-tile p {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    section h2.section-title {
+      font-family: 'Syne', system-ui, sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(0, 240, 255, 0.14);
+      border: 1px solid rgba(0, 240, 255, 0.38);
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: var(--text-primary);
+    }
+
+    ul.clean-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 20px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+    }
+
+    ul.clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .callout {
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-size: 13.5px;
+      border: 1px solid;
+    }
+
+    .callout-green {
+      background: rgba(0, 255, 136, 0.07);
+      border-color: rgba(0, 255, 136, 0.28);
+      color: #d8ffec;
+    }
+
+    .callout-cyan {
+      background: rgba(0, 240, 255, 0.07);
+      border-color: rgba(0, 240, 255, 0.28);
+      color: #dcfbff;
+    }
+
+    .callout-amber {
+      background: rgba(255, 184, 0, 0.08);
+      border-color: rgba(255, 184, 0, 0.30);
+      color: #fff2d1;
+    }
+
+    .provider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .provider-box {
+      background: rgba(10, 10, 18, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .provider-box h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .provider-box p {
+      font-size: 13px;
+      margin-bottom: 0;
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    td {
+      color: var(--text-secondary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    a.inline-link {
+      color: var(--cyan);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.09), rgba(138, 43, 226, 0.14));
+      border: 1px solid var(--border-cyan);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-top: 12px;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      color: #06070b;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 600px) {
+      .glass-card {
+        padding: 20px 18px;
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="brand-bar">
+      <a class="brand-id" href="index.html">
+        <div class="brand-icon" aria-hidden="true">
+          <div class="brand-icon-inner">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <span class="brand-kicker">Privacidad &amp; Transparencia</span>
+          <span class="brand-name">COLIMA NIGHT</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a class="nav-pill" href="index.html">Abrir App Web</a>
+        <a class="nav-pill" href="flyer.html">Cartelera</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="glass-card hero-card">
+        <div class="badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          Privacy-First &bull; Google Play &amp; App Store
+        </div>
+        <h1>
+          Aviso de Privacidad de <span class="gradient-text">Colima Night</span>
+        </h1>
+        <p class="hero-lead">
+          En Colima Night tu privacidad nunca es moneda de cambio. Este documento explica con claridad qué información se procesa, cómo funciona la geolocalización únicamente en primer plano, por qué puedes navegar sin registro en Modo Invitado local y qué ocurre si decides vincular una cuenta de Google, Apple o Meta.
+        </p>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span>Responsable / Desarrollador</span>
+            <strong>Kevin Sandoval Ramírez</strong>
+          </div>
+          <div class="meta-item">
+            <span>Aplicación</span>
+            <strong>Colima Night (iOS, Android &amp; Web)</strong>
+          </div>
+          <div class="meta-item">
+            <span>Identificador de paquete</span>
+            <strong>com.colimanight.app</strong>
+          </div>
+          <div class="meta-item">
+            <span>Última actualización</span>
+            <strong>14 de diciembre de 2026</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-grid" aria-label="Resumen rápido de privacidad">
+        <a class="summary-tile" href="#gps-primer-plano">
+          <span class="summary-tag tag-cyan">Ubicación puntual</span>
+          <h2>GPS solo en primer plano (35 m)</h2>
+          <p>Para mostrar distancias en el mapa y validar el botón voluntario "Estoy aquí" dentro de un radio de 35 metros.</p>
+        </a>
+        <a class="summary-tile" href="#sin-rastreo">
+          <span class="summary-tag tag-green">Cero vigilancia</span>
+          <h2>Sin rastreo en segundo plano</h2>
+          <p>Al cerrar o minimizar la app se detiene toda lectura de ubicación. Sin permisos ocultos ni perfilado publicitario.</p>
+        </a>
+        <a class="summary-tile" href="#modo-invitado">
+          <span class="summary-tag tag-amber">Sin registro</span>
+          <h2>Modo Invitado local</h2>
+          <p>Usa la guía completa sin correo ni contraseña. Favoritos, registros e insignias viven solo en tu dispositivo.</p>
+        </a>
+        <a class="summary-tile" href="#vinculacion-cuentas">
+          <span class="summary-tag tag-magenta">Respaldo opcional</span>
+          <h2>Google, Apple y Meta</h2>
+          <p>Tu cuenta actúa solo como llave privada de respaldo. Nunca exponemos tu nombre, foto ni correo a terceros.</p>
+        </a>
+      </div>
+
+      <section id="responsable" class="glass-card">
+        <h2 class="section-title"><span class="section-num">1</span> Responsable del tratamiento y alcance</h2>
+        <p>
+          El presente Aviso de Privacidad aplica a la aplicación móvil <strong>Colima Night</strong> (identificador de paquete <strong>com.colimanight.app</strong> en Android e iOS) y su versión web alojada en <strong>kevmxsr.github.io/ColimaNight</strong>, operadas por <strong>Kevin Sandoval Ramírez</strong> para la zona conurbada de Colima y Villa de Álvarez (y futuras expansiones en el estado de Colima, México).
+        </p>
+        <p>
+          La herramienta administrativa interna <em>Colima Night Studio</em> es de uso exclusivo de curaduría interna y no forma parte de la aplicación pública para asistentes.
+        </p>
+      </section>
+
+      <section id="gps-primer-plano" class="glass-card">
+        <h2 class="section-title"><span class="section-num">2</span> Uso del GPS únicamente en primer plano (geocerca de 35 m para "Estoy aquí")</h2>
+        <p>
+          Colima Night solicita acceso a la ubicación del dispositivo <strong>únicamente mientras la aplicación está abierta y en uso (primer plano)</strong>, bajo el permiso <em>While Using the App / Mientras la app está en uso</em>.
+        </p>
+        <ul class="clean-list">
+          <li>
+            <strong>Exploración en el mapa y tiempos de traslado:</strong> mientras navegas por la aplicación, podemos usar tu ubicación aproximada o precisa en primer plano para centrar el mapa y calcular distancias y tiempos estimados caminando o en vehículo hacia los establecimientos.
+          </li>
+          <li>
+            <strong>Validación presencial voluntaria ("Estoy aquí" / Proof of Proximity):</strong> cuando decides pulsar manualmente el botón <strong>"Estoy aquí"</strong> en la ficha de un lugar, la app realiza una lectura puntual en primer plano para verificar que te encuentras físicamente dentro de una geocerca de <strong>35 metros</strong> del establecimiento (requiriendo señal GPS reciente &le; 45 segundos y precisión &le; 35 m).
+          </li>
+          <li>
+            <strong>Qué se refleja y durante cuánto tiempo:</strong> tus coordenadas exactas de latitud y longitud se evalúan localmente en el dispositivo y <strong>no se publican, no se muestran a otros usuarios ni se entregan a los establecimientos</strong>. Únicamente se actualiza de manera anónima y agregada el conteo de presencia en vivo del establecimiento (con expiración automática o <strong>TTL de 2 horas</strong>, o antes si cierras tu presencia manualmente) y, si tú lo eliges, una etiqueta rápida de ambiente (<em>Quick Vibe</em>).
+          </li>
+        </ul>
+        <div class="callout callout-cyan">
+          <strong>Control total del permiso:</strong> puedes usar Colima Night con el permiso de ubicación denegado o pausado para consultar cartelera, horarios, promos y eventos; la ubicación solo es indispensable si deseas calcular tu distancia en tiempo real o activar el registro presencial "Estoy aquí".
+        </div>
+      </section>
+
+      <section id="sin-rastreo" class="glass-card">
+        <h2 class="section-title"><span class="section-num">3</span> Ausencia estricta de rastreo en segundo plano y permisos bloqueados</h2>
+        <p>
+          Colima Night está diseñada bajo el principio de mínima recolección de datos:
+        </p>
+        <ul class="clean-list">
+          <li>
+            <strong>Cero rastreo GPS en segundo plano:</strong> la aplicación pública nunca solicita el permiso de ubicación en segundo plano (en Android, <code>ACCESS_BACKGROUND_LOCATION</code> está explícitamente bloqueado y eliminado del manifiesto de compilación pública; en iOS, únicamente se declara <code>NSLocationWhenInUseUsageDescription</code> y nunca <em>Always</em>). En cuanto cierras o envías la app a segundo plano, cualquier lectura de ubicación se detiene.
+          </li>
+          <li>
+            <strong>Sin historial de rutas ni seguimiento comercial:</strong> no construimos historiales de desplazamiento, no vendemos perfiles de movilidad y no compartimos datos de ubicación con brókeres de datos o redes publicitarias.
+          </li>
+          <li>
+            <strong>Sin rastreo entre aplicaciones ni sitios web:</strong> conforme a nuestra declaración en App Store (<em>PrivacyInfo.xcprivacy</em>), Colima Night no realiza seguimiento entre apps ni dominios de terceros (<code>NSPrivacyTracking = false</code>).
+          </li>
+          <li>
+            <strong>Sin acceso a cámara, galería, contactos ni micrófono en la app pública:</strong> la compilación pública de Android bloquea explícitamente los permisos de cámara y lectura/escritura de galería multimedia para proteger al usuario final.
+          </li>
+        </ul>
+        <div class="callout callout-green">
+          <strong>Garantía técnica verificable:</strong> si en algún momento activas "Estoy aquí", tu presencia tiene una vigencia máxima automática de <strong>2 horas</strong> y caduca por completo sin que la app necesite rastrear cuándo sales del lugar en segundo plano.
+        </div>
+      </section>
+
+      <section id="modo-invitado" class="glass-card">
+        <h2 class="section-title"><span class="section-num">4</span> Modo Invitado local (sin registro ni credenciales)</h2>
+        <p>
+          Puedes utilizar Colima Night libremente desde el primer segundo en <strong>Modo Invitado (Modo Libre)</strong> sin crear cuenta, sin proporcionar nombre, correo electrónico, número telefónico ni contraseña.
+        </p>
+        <ul class="clean-list">
+          <li>
+            <strong>Almacenamiento 100 % en el dispositivo:</strong> en Modo Invitado, tu estado de sesión, establecimientos favoritos, registro activo de "Estoy aquí" y tus medallas del <strong>Pasaporte Nocturno</strong> se guardan exclusivamente en el almacenamiento local de tu dispositivo (<em>SharedPreferences</em> en móvil o almacenamiento local del navegador en web).
+          </li>
+          <li>
+            <strong>Cero perfiles públicos:</strong> no existen muros sociales, listas públicas de asistentes ni perfiles visibles para otros usuarios o dueños de locales.
+          </li>
+          <li>
+            <strong>Limitación natural del modo local:</strong> dado que no enviamos tu perfil de invitado a un servidor personal, si desinstalas la aplicación o borras sus datos desde los ajustes del sistema operativo, tus insignias y preferencias locales se reiniciarán.
+          </li>
+        </ul>
+      </section>
+
+      <section id="vinculacion-cuentas" class="glass-card">
+        <h2 class="section-title"><span class="section-num">5</span> Qué ocurre si vinculas una cuenta (Google, Apple o Meta)</h2>
+        <p>
+          La vinculación con un proveedor de identidad es <strong>completamente opcional</strong>. Su único propósito es servir como llave técnica de acceso para conservar tus favoritos, estatus de apoyo voluntario e insignias del Pasaporte Nocturno si cambias de teléfono o reinstalas la aplicación.
+        </p>
+
+        <div class="provider-grid">
+          <div class="provider-box">
+            <h3>Google (Google Sign-In / OAuth)</h3>
+            <p>Solicita únicamente alcances básicos de identidad (<code>openid</code>, <code>profile</code>, <code>email</code>): nombre visible, correo electrónico e imagen de avatar asociada, exclusivamente para mostrar tu sesión privada en tu pantalla de cuenta.</p>
+          </div>
+          <div class="provider-box">
+            <h3>Apple (Sign in with Apple)</h3>
+            <p>Disponible en iOS y web conforme a las directrices de App Store. Solicita únicamente nombre y correo electrónico, respetando íntegramente la opción nativa de Apple <em>"Ocultar mi correo"</em>.</p>
+          </div>
+          <div class="provider-box">
+            <h3>Meta (Facebook / Instagram)</h3>
+            <p>Se abre en el flujo oficial del proveedor y retorna mediante enlace seguro (<code>colimanight://auth/callback</code>). Solicita solo perfil básico y correo (<code>public_profile, email</code> en Facebook; <code>user_profile</code> en Instagram).</p>
+          </div>
+        </div>
+
+        <p><strong>Compromisos estrictos cuando vinculas cualquiera de estos proveedores:</strong></p>
+        <ul class="clean-list">
+          <li>
+            <strong>Cero exposición pública:</strong> nunca mostramos tu nombre real, fotografía de perfil ni correo electrónico a otros usuarios ni a los establecimientos. Tus registros de "Estoy aquí" siguen siendo 100 % anónimos.
+          </li>
+          <li>
+            <strong>Sin permisos de publicación ni acceso social:</strong> Colima Night <strong>nunca</strong> solicita permiso para publicar en tu muro, perfil o historias, ni accede a tus contactos, lista de amigos, seguidores o mensajes privados.
+          </li>
+          <li>
+            <strong>Almacenamiento mínimo y local de cuentas recientes:</strong> la app conserva localmente en tu dispositivo el estado de la sesión activa y un historial de hasta 5 cuentas recientes para facilitar el cambio rápido sin volver a ingresar datos manualmente.
+          </li>
+        </ul>
+
+        <div class="data-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Categoría de dato</th>
+                <th>Cuándo se usa</th>
+                <th>Finalidad exclusiva</th>
+                <th>Compartición con terceros</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ubicación en primer plano</strong></td>
+                <td>Solo con la app abierta o al pulsar "Estoy aquí"</td>
+                <td>Distancias en mapa y validación presencial en radio de 35 m</td>
+                <td>No se comparte ni se publica tu posición exacta</td>
+              </tr>
+              <tr>
+                <td><strong>Identidad básica OAuth</strong> (nombre, correo, proveedor)</td>
+                <td>Solo si eliges vincular Google, Apple o Meta</td>
+                <td>Llave técnica para respaldar sesión, favoritos e insignias</td>
+                <td>No se vende ni se expone a usuarios ni establecimientos</td>
+              </tr>
+              <tr>
+                <td><strong>Actividad local de Pasaporte Nocturno</strong></td>
+                <td>Al explorar lugares o hacer check-in local</td>
+                <td>Mostrar tus medallas y conteo personal de noches</td>
+                <td>Permanece en tu dispositivo salvo borrado manual</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="servicios-externos" class="glass-card">
+        <h2 class="section-title"><span class="section-num">6</span> Enlaces externos, mapas, transporte y apoyos voluntarios</h2>
+        <p>
+          Dentro de las fichas de establecimientos y opciones de la aplicación pueden mostrarse accesos directos que abren aplicaciones o sitios web de terceros bajo tu decisión explícita (por ejemplo: Google Maps, Apple Maps, Waze, Uber, DiDi, Instagram, Facebook, WhatsApp o PayPal para contribuciones voluntarias a <em>paypal.me/GameKevMXSR</em>).
+        </p>
+        <p>
+          Al salir de Colima Night hacia cualquiera de esas plataformas externas, el tratamiento de tus datos pasa a regirse por los avisos y políticas de privacidad del servicio correspondiente. Asimismo, el catálogo y las actualizaciones de cartelera se consultan mediante conexiones cifradas HTTPS (<code>usesCleartextTraffic="false"</code> en Android e <code>ITSAppUsesNonExemptEncryption="false"</code> en iOS).
+        </p>
+      </section>
+
+      <section id="eliminacion" class="glass-card">
+        <h2 class="section-title"><span class="section-num">7</span> Desvinculación, eliminación de datos y Derechos ARCO</h2>
+        <p>
+          Tienes control absoluto sobre tu sesión y tus datos en todo momento:
+        </p>
+        <ul class="clean-list">
+          <li>
+            <strong>Eliminación inmediata dentro de la app:</strong> abre el modal de cuenta / Pasaporte Nocturno y pulsa <strong>"Borrar respaldo y desvincular cuenta"</strong>. Esta acción elimina de inmediato los datos de sesión vinculada y el historial de cuentas recientes almacenado en el dispositivo, devolviéndote al Modo Invitado.
+          </li>
+          <li>
+            <strong>Revocación desde tu proveedor:</strong> puedes revocar el acceso otorgado a Colima Night directamente en los ajustes de seguridad de tu cuenta de Google, Apple ID o Meta (Facebook / Instagram).
+          </li>
+          <li>
+            <strong>Solicitudes de acceso, rectificación, cancelación u oposición (ARCO) o eliminación directa:</strong> puedes escribir en cualquier momento a nuestro correo oficial indicando el correo o proveedor asociado a tu solicitud y responderemos a la brevedad.
+          </li>
+        </ul>
+        <div class="callout callout-amber">
+          <strong>Público objetivo (18+):</strong> Colima Night es una guía informativa sobre vida nocturna, bares y eventos dirigida a personas mayores de 18 años. No recopilamos intencionalmente información de menores de edad.
+        </div>
+      </section>
+
+      <section id="contacto" class="glass-card">
+        <h2 class="section-title"><span class="section-num">8</span> Cambios al aviso y contacto oficial</h2>
+        <p>
+          Si en el futuro incorporamos nuevas funciones (como sincronización en la nube o nuevos corredores en el estado de Colima), actualizaremos este Aviso de Privacidad en esta misma dirección pública indicando la nueva fecha de vigencia antes de aplicar cualquier cambio relevante.
+        </p>
+        <div class="contact-box">
+          <div>
+            <strong style="display:block; font-size:15px; margin-bottom:2px;">¿Dudas sobre privacidad o solicitud de eliminación de cuenta?</strong>
+            <span style="color: var(--text-secondary); font-size:13.5px;">Atención directa del titular: Kevin Sandoval Ramírez &bull; contact.colimanight@gmail.com</span>
+          </div>
+          <a class="contact-btn" href="mailto:contact.colimanight@gmail.com?subject=Privacidad%20y%20Datos%20%E2%80%A2%20Colima%20Night">
+            Enviar correo de privacidad
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Colima Night &bull; Zona Conurbada Colima &amp; Villa de Álvarez &bull; Aviso de Privacidad Público (Google Play Console &amp; Apple App Store)
+    </footer>
+  </div>
+</body>
+</html>
