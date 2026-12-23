@@ -1,0 +1,8 @@
+{
+  "versionCode": 5,
+  "versionName": "1.3.1",
+  "publishedAt": "2026-12-23",
+  "changelog": "Studio v1.3.1: compresión automática y fragmentación de flyers grandes para sincronización garantizada en Firestore (corrige bloqueo de subida con múltiples flyers PNG).",
+  "apkUrlArm64": "https://github.com/Kevmxsr/ColimaNight/releases/download/studio-v1.3.1/app-arm64-v8a-studioapp-release.apk",
+  "apkUrlUniversal": "https://github.com/Kevmxsr/ColimaNight/releases/download/studio-v1.3.1/app-studioapp-release.apk"
+}
