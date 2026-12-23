@@ -1,0 +1,8 @@
+{
+  "versionCode": 4,
+  "versionName": "1.3.0",
+  "publishedAt": "2026-12-23",
+  "changelog": "Studio v1.3.0: sincronización en vivo con Firestore (1 lectura), 4 modos de publicación, override de horarios/covers, Torna/Chanfaino actualizados y promo LOW.",
+  "apkUrlArm64": "https://github.com/Kevmxsr/ColimaNight/releases/download/studio-v1.3.0/app-arm64-v8a-studioapp-release.apk",
+  "apkUrlUniversal": "https://github.com/Kevmxsr/ColimaNight/releases/download/studio-v1.3.0/app-studioapp-release.apk"
+}
