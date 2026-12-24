@@ -1,0 +1,8 @@
+{
+  "versionCode": 6,
+  "versionName": "1.3.2",
+  "publishedAt": "2026-12-24",
+  "changelog": "Studio v1.3.2: Studio como única fuente de verdad (elimina eventos demo), separación estricta de Música en Vivo vs. Deportes y Avisos de Horario, modos explícitos Evento Deportivo y Horario Especial/Aviso, e identificación clara de sucursales.",
+  "apkUrlArm64": "https://github.com/Kevmxsr/ColimaNight/releases/download/studio-v1.3.2/app-arm64-v8a-studioapp-release.apk",
+  "apkUrlUniversal": "https://github.com/Kevmxsr/ColimaNight/releases/download/studio-v1.3.2/app-studioapp-release.apk"
+}
